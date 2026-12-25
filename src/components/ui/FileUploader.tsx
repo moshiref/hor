@@ -105,7 +105,7 @@ export default function FileUploader({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <label htmlFor={id} className="min-w-0 text-sm font-bold text-ink-700">
+      <label htmlFor={id} className="min-w-0 text-sm font-semibold leading-relaxed text-ink-700">
         <span className="break-words">{label}</span>
         {required && <span className="ms-1 text-raspberry-500">*</span>}
       </label>
@@ -128,18 +128,18 @@ export default function FileUploader({
             }
           }}
           aria-label={`رفع ${label}`}
-          className={`flex min-h-[132px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-500 ${
+          className={`group flex min-h-[132px] cursor-pointer flex-col items-center justify-center rounded-2xl border-[1.5px] border-dashed px-4 py-6 text-center transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-500 ${
             displayError
               ? 'border-raspberry-300 bg-raspberry-50/50'
               : dragOver
                 ? 'border-raspberry-300 bg-raspberry-50'
-                : 'border-ink-100 bg-white hover:border-ink-200 hover:bg-cream-50'
+                : 'border-ink-200 bg-white hover:border-raspberry-300 hover:bg-raspberry-50/30'
           }`}
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-100 shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cream-100 ring-1 ring-cream-300 transition-transform duration-300 group-hover:-translate-y-0.5">
             <Upload size={20} className={dragOver ? 'text-raspberry-500' : 'text-ink-400'} />
           </div>
-          <p className="mt-3 max-w-full break-words text-sm font-bold text-ink-700">اضغط للاختيار أو اسحب الملف هنا</p>
+          <p className="mt-3 max-w-full break-words text-sm font-semibold text-ink-700">اضغط للاختيار أو اسحب الملف هنا</p>
           <p className="mt-1 text-xs text-ink-400">JPG • JPEG • PNG • PDF — حتى {Math.round(MAX_FILE_SIZE / 1024 / 1024)}MB</p>
           {hint && <p className="mt-1 max-w-full break-words text-[11px] text-ink-400">{hint}</p>}
           {displayError && (

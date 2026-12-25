@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** ScrollProgress — thin brand-gradient bar at the top showing page progress. */
+/** ScrollProgress — hairline brand bar at the top showing page progress. */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -27,8 +27,8 @@ export function ScrollProgress() {
   }, [])
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
-      <div ref={ref} className="scroll-progress h-full w-full bg-gradient-to-l from-raspberry-500 via-amber-500 to-teal-500 shadow-[0_0_10px_rgba(196,28,99,0.45)]" />
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]">
+      <div ref={ref} className="scroll-progress h-full w-full bg-raspberry-500" />
     </div>
   )
 }

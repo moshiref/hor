@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle, Send, Copy, Check, Landmark, Building2, AlertCircle } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { FieldWrapper, Input, RadioGroup, Textarea } from '@/components/ui/FormField'
 import FileUploader from '@/components/ui/FileUploader'
 import RegistrationRequirements from '@/components/RegistrationRequirements'
@@ -223,13 +224,15 @@ export default function StudentRegistration() {
 
   if (isSuccess) {
     return (
-      <section id="registration" className="scroll-mt-20 bg-white py-20 sm:py-28" aria-labelledby="reg-heading">
+      <section id="registration" className="scroll-mt-20 bg-white py-24 sm:py-32" aria-labelledby="reg-heading">
         <Container>
-          <div className="mx-auto max-w-2xl rounded-3xl bg-teal-50 p-8 text-center sm:p-12">
-            <CheckCircle size={48} className="mx-auto text-teal-600" aria-hidden />
-            <h2 className="mt-4 font-display text-2xl font-bold text-ink-800">{formConfig.successTitle}</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-600">{formConfig.successDescription}</p>
-            <button onClick={() => setIsSuccess(false)} className="mt-6 inline-flex rounded-full border border-teal-600 px-6 py-2 text-sm font-bold text-teal-700 hover:bg-teal-600 hover:text-white">
+          <div className="mx-auto max-w-2xl rounded-[2rem] bg-cream-100 p-10 text-center ring-1 ring-inset ring-cream-300 sm:p-14 animate-[reveal-up_600ms_cubic-bezier(0.16,1,0.3,1)]">
+            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-teal-50 ring-8 ring-white">
+              <CheckCircle size={40} strokeWidth={1.75} className="text-teal-600" aria-hidden />
+            </span>
+            <h2 id="reg-heading" className="mt-7 font-display text-[1.75rem] font-semibold text-ink-800">{formConfig.successTitle}</h2>
+            <p className="mt-4 text-[1.0625rem] leading-[1.95] text-ink-400">{formConfig.successDescription}</p>
+            <button onClick={() => setIsSuccess(false)} className="mt-8 inline-flex h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-ink-800 ring-1 ring-inset ring-ink-200 transition-all duration-300 hover:-translate-y-0.5 hover:ring-ink-300 hover:shadow-md">
               إرسال طلب آخر
             </button>
           </div>
@@ -239,23 +242,14 @@ export default function StudentRegistration() {
   }
 
   return (
-    <section id="registration" className="scroll-mt-20 bg-white py-20 sm:py-28" aria-labelledby="reg-heading">
+    <section id="registration" className="scroll-mt-20 bg-white py-24 sm:py-32" aria-labelledby="reg-heading">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-raspberry-50 px-3.5 py-1 text-xs font-bold tracking-wide text-raspberry-700 ring-1 ring-raspberry-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-raspberry-500 pulse-dot inline-block" aria-hidden />
-            التسجيل مفتوح الآن
-          </p>
-          <h2 id="reg-heading" className="font-display bg-gradient-to-l from-raspberry-600 via-raspberry-500 to-teal-600 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-            {formConfig.title}
-          </h2>
-          <div aria-hidden className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-l from-raspberry-400 to-teal-400" />
-          <p className="mt-4 text-lg leading-relaxed text-ink-600">{formConfig.description}</p>
-        </div>
+        <SectionHeader id="reg-heading" eyebrow="التسجيل مفتوح الآن" title={formConfig.title} description={formConfig.description} live />
 
         <RegistrationRequirements />
 
-        <form onSubmit={handleSubmit} noValidate className="mx-auto mt-10 max-w-3xl rounded-3xl bg-cream-50 p-6 shadow-card sm:p-8">
+        <form onSubmit={handleSubmit} noValidate className="mx-auto mt-8 max-w-4xl rounded-[2rem] bg-cream-100 p-5 ring-1 ring-inset ring-cream-300 sm:p-10">
+          <div className="rounded-[1.5rem] bg-white p-5 ring-1 ring-inset ring-ink-100/80 sm:p-8">
           {(isVisible('studentName') || isVisible('birthDate')) && (
             <div className="grid gap-6 sm:grid-cols-2">
               {isVisible('studentName') && (
@@ -361,10 +355,12 @@ export default function StudentRegistration() {
             </div>
           )}
 
+          </div>
+
           {/* ── مستندات وبيانات ولي الأمر ── */}
-          <div id="documents-section" className="mt-10 rounded-3xl border border-ink-100 bg-white p-5 shadow-sm sm:p-6">
-            <h3 className="font-display text-lg font-bold text-ink-800 sm:text-xl">مستندات وبيانات ولي الأمر</h3>
-            <p className="mt-1 text-sm text-ink-400">يرجى تعبئة أرقام التواصل ورفع المستندات المطلوبة بصيغة JPG / JPEG / PNG / PDF</p>
+          <div id="documents-section" className="mt-5 scroll-mt-28 rounded-[1.5rem] bg-white p-5 ring-1 ring-inset ring-ink-100/80 sm:p-8">
+            <h3 className="font-display text-lg font-semibold text-ink-800 sm:text-xl">مستندات وبيانات ولي الأمر</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-400">يرجى تعبئة أرقام التواصل ورفع المستندات المطلوبة بصيغة JPG / JPEG / PNG / PDF</p>
 
             {/* أرقام الهاتف الجديد */}
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -382,7 +378,7 @@ export default function StudentRegistration() {
             </div>
 
             {/* رفع المستندات — بنفس ترتيب شروط ومتطلبات التسجيل */}
-            <h4 className="mt-8 text-sm font-bold text-ink-500">الوثائق المطلوبة</h4>
+            <h4 className="mt-10 flex items-center gap-3 text-sm font-semibold text-ink-500"><span>الوثائق المطلوبة</span><span aria-hidden className="h-px flex-1 bg-ink-100" /></h4>
             <div className="mt-3 grid gap-5 sm:grid-cols-2">
               <FileUploader label="رفع صورة الهوية (هوية المقيم أو بطاقة الأحوال المدنية)" id="guardianId" category="guardian-id" required value={guardianIdFile} error={errors.guardianId} onChange={(f) => { setGuardianIdFile(f); if (errors.guardianId) setErrors((p) => ({ ...p, guardianId: '' })) }} hint="يجب أن تكون سارية المفعول" />
               <FileUploader label="رفع صورة شخصية حديثة للطفل" id="childPhoto" category="child-photo" required value={childPhotoFile} error={errors.childPhoto} onChange={(f) => { setChildPhotoFile(f); if (errors.childPhoto) setErrors((p) => ({ ...p, childPhoto: '' })) }} hint="واضحة الملامح وبخلفية فاتحة" />
@@ -390,7 +386,7 @@ export default function StudentRegistration() {
               <FileUploader label="شهادة الميلاد" id="birthCertificate" category="birth-certificate" required value={birthCertFile} error={errors.birthCertificate} onChange={(f) => { setBirthCertFile(f); if (errors.birthCertificate) setErrors((p) => ({ ...p, birthCertificate: '' })) }} hint="JPG / PNG / PDF — حتى 5MB" />
             </div>
 
-            <h4 className="mt-8 text-sm font-bold text-ink-500">التقارير والعنوان</h4>
+            <h4 className="mt-10 flex items-center gap-3 text-sm font-semibold text-ink-500"><span>التقارير والعنوان</span><span aria-hidden className="h-px flex-1 bg-ink-100" /></h4>
             <div className="mt-3 grid gap-5 sm:grid-cols-2">
               <FileUploader label="رفع التقرير الطبي أو الإحالة المعتمدة" id="healthReport" category="health-report" required value={healthFile} error={errors.healthReport} onChange={(f) => { setHealthFile(f); if (errors.healthReport) setErrors((p) => ({ ...p, healthReport: '' })) }} hint="صادر من المستشفى أو المركز الصحي" />
               <FileUploader label="رفع الكروكي / خريطة موقع السكن" id="locationSketch" category="location-sketch" required value={sketchFile} error={errors.locationSketch} onChange={(f) => { setSketchFile(f); if (errors.locationSketch) setErrors((p) => ({ ...p, locationSketch: '' })) }} hint="يمكن رفع لقطة شاشة من خرائط Google" />
@@ -398,31 +394,34 @@ export default function StudentRegistration() {
           </div>
 
           {/* ── الحسابات البنكية ── */}
-          <div className="mt-8 rounded-3xl border border-ink-100 bg-white p-5 shadow-sm sm:p-6">
-            <h3 className="font-display text-lg font-bold text-ink-800 sm:text-xl">الحسابات البنكية</h3>
-            <p className="mt-1 text-sm text-ink-400">يمكنك التحويل على أحد الحسابين التاليين ثم رفع إثبات التحويل أدناه</p>
+          <div className="mt-5 rounded-[1.5rem] bg-white p-5 ring-1 ring-inset ring-ink-100/80 sm:p-8">
+            <h3 className="font-display text-lg font-semibold text-ink-800 sm:text-xl">الحسابات البنكية</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-400">يمكنك التحويل على أحد الحسابين التاليين ثم رفع إثبات التحويل أدناه</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {BANK_ACCOUNTS.map((acc) => {
                 const Icon = acc.icon
                 const isCopied = copiedIban === acc.iban
                 return (
-                  <div key={acc.iban} className="rounded-2xl border border-ink-100 bg-cream-50 p-4 sm:p-5">
-                    <div className="flex items-center gap-2 text-sm font-bold text-ink-700">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink-800 text-white">
+                  <div key={acc.iban} className="relative overflow-hidden rounded-2xl bg-teal-900 p-5 text-white sm:p-6">
+                    <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />
+                    <div className="relative">
+                    <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-amber-300 ring-1 ring-inset ring-white/15">
                         <Icon size={16} />
                       </span>
                       <span className="break-words">{acc.bank}</span>
                     </div>
-                    <p className="mt-3 break-all text-left font-mono text-sm font-bold tracking-wide text-ink-800" dir="ltr">
+                    <p className="mt-5 break-all text-left font-mono text-[0.95rem] font-semibold tracking-wider text-white/90" dir="ltr">
                       {acc.iban}
                     </p>
                     <button
                       type="button"
                       onClick={() => copyIban(acc.iban)}
-                      className={`mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${isCopied ? 'bg-teal-600 text-white' : 'bg-ink-800 text-white hover:bg-ink-900'}`}
+                      className={`mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all duration-300 ${isCopied ? 'bg-amber-300 text-teal-900' : 'bg-white text-ink-800 hover:bg-cream-100'}`}
                     >
                       {isCopied ? <><Check size={16} /> تم النسخ</> : <><Copy size={16} /> نسخ رقم الحساب</>}
                     </button>
+                    </div>
                   </div>
                 )
               })}
@@ -431,8 +430,8 @@ export default function StudentRegistration() {
           </div>
 
           {/* ── إثبات التحويل ── */}
-          <div className="mt-8 rounded-3xl border border-ink-100 bg-white p-5 shadow-sm sm:p-6">
-            <h3 className="font-display text-lg font-bold text-ink-800 sm:text-xl">إثبات التحويل</h3>
+          <div className="mt-5 rounded-[1.5rem] bg-white p-5 ring-1 ring-inset ring-ink-100/80 sm:p-8">
+            <h3 className="font-display text-lg font-semibold text-ink-800 sm:text-xl">إثبات التحويل</h3>
             <p className="mt-1 text-sm leading-relaxed text-ink-500">بعد إتمام التحويل، يرجى رفع صورة أو ملف PDF لإثبات التحويل.</p>
             <div className="mt-5">
               <FileUploader label="ملف إثبات التحويل" id="paymentProof" category="payment-proof" required value={paymentFile} error={errors.paymentProof} onChange={(f) => { setPaymentFile(f); if (errors.paymentProof) setErrors((p) => ({ ...p, paymentProof: '' })) }} hint="JPG / JPEG / PNG / PDF — حتى 5MB — اسحب الملف أو اختر من الجهاز" />
@@ -440,11 +439,11 @@ export default function StudentRegistration() {
           </div>
 
           {/* ── الإقرار والتعهد ── */}
-          <div className={`mt-8 rounded-3xl border bg-white p-5 shadow-sm sm:p-6 ${errors.termsAccepted ? 'border-raspberry-300' : 'border-ink-100'}`}>
-            <h3 className="font-display text-lg font-bold text-ink-800 sm:text-xl">الإقرار والتعهد</h3>
+          <div className={`mt-5 rounded-[1.5rem] bg-white p-5 ring-1 ring-inset sm:p-8 ${errors.termsAccepted ? 'ring-raspberry-300' : 'ring-ink-100/80'}`}>
+            <h3 className="font-display text-lg font-semibold text-ink-800 sm:text-xl">الإقرار والتعهد</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-600">يُرجى قراءة الشروط التالية بعناية قبل الموافقة.</p>
             <RegistrationTerms />
-            <label htmlFor="termsAccepted" className="mt-4 flex cursor-pointer items-start gap-3">
+            <label htmlFor="termsAccepted" className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-cream-50 p-4 ring-1 ring-inset ring-cream-300 transition-colors hover:bg-cream-100">
               <input
                 id="termsAccepted"
                 type="checkbox"
@@ -480,7 +479,7 @@ export default function StudentRegistration() {
             </div>
           )}
 
-          <button type="submit" disabled={isSubmitting} className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-raspberry-500 px-8 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-raspberry-600 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-700">
+          <button type="submit" disabled={isSubmitting} className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-8 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_28px_-14px_rgba(180,39,96,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-raspberry-500">
             {isSubmitting ? (
               <>
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden />
@@ -494,7 +493,7 @@ export default function StudentRegistration() {
             )}
           </button>
 
-          <p className="mt-4 text-center text-xs text-ink-400">بياناتك ومستنداتك محمية ولن تُشارك مع أي جهة خارجية. سيتم حفظ الطلب بأمان ومتابعته من الإدارة.</p>
+          <p className="mt-4 text-center text-xs leading-relaxed text-ink-400">بياناتك ومستنداتك محمية ولن تُشارك مع أي جهة خارجية. سيتم حفظ الطلب بأمان ومتابعته من الإدارة.</p>
         </form>
       </Container>
     </section>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle, Send } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { CheckboxGroup, FieldWrapper, Input, RadioGroup, Select, Textarea } from '@/components/ui/FormField'
 import { mockApplicationsService } from '@/services/applications.service'
 import { siteContentService } from '@/services/site.service'
@@ -105,15 +106,17 @@ export default function StaffRegistration() {
 
   if (isSuccess) {
     return (
-      <section id="staff-registration" className="scroll-mt-20 bg-cream-50 py-20 sm:py-28" aria-labelledby="staff-heading">
+      <section id="staff-registration" className="scroll-mt-20 bg-cream-100 py-24 sm:py-32" aria-labelledby="staff-heading">
         <Container>
-          <div className="mx-auto max-w-2xl rounded-3xl bg-teal-50 p-8 text-center sm:p-12">
-            <CheckCircle size={48} className="mx-auto text-teal-600" aria-hidden />
-            <h2 className="mt-4 font-display text-2xl font-bold text-ink-800">{formConfig.successTitle}</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-600">{formConfig.successDescription}</p>
+          <div className="mx-auto max-w-2xl rounded-[2rem] bg-white p-10 text-center ring-1 ring-inset ring-cream-300 sm:p-14 animate-[reveal-up_600ms_cubic-bezier(0.16,1,0.3,1)]">
+            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-teal-50 ring-8 ring-cream-100">
+              <CheckCircle size={40} strokeWidth={1.75} className="text-teal-600" aria-hidden />
+            </span>
+            <h2 id="staff-heading" className="mt-7 font-display text-[1.75rem] font-semibold text-ink-800">{formConfig.successTitle}</h2>
+            <p className="mt-4 text-[1.0625rem] leading-[1.95] text-ink-400">{formConfig.successDescription}</p>
             <button
               onClick={() => setIsSuccess(false)}
-              className="mt-6 inline-flex rounded-full border border-teal-600 px-6 py-2 text-sm font-bold text-teal-700 hover:bg-teal-600 hover:text-white"
+              className="mt-8 inline-flex h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-ink-800 ring-1 ring-inset ring-ink-200 transition-all duration-300 hover:-translate-y-0.5 hover:ring-ink-300 hover:shadow-md"
             >
               إرسال طلب آخر
             </button>
@@ -124,25 +127,12 @@ export default function StaffRegistration() {
   }
 
   return (
-    <section id="staff-registration" className="scroll-mt-20 bg-cream-50 py-20 sm:py-28" aria-labelledby="staff-heading">
+    <section id="staff-registration" className="scroll-mt-20 bg-cream-100 py-24 sm:py-32" aria-labelledby="staff-heading">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-raspberry-50 to-amber-50 px-3.5 py-1 text-xs font-bold tracking-wide text-raspberry-700 ring-1 ring-raspberry-200">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            التقديم كعاملة رعاية طفولة — مفتوح الآن
-          </p>
-          <h2 id="staff-heading" className="font-display bg-gradient-to-l from-teal-600 via-raspberry-500 to-amber-500 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-            {formConfig.title}
-          </h2>
-          <div aria-hidden className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-l from-teal-400 via-raspberry-400 to-amber-300" />
-          <p className="mt-4 text-lg leading-relaxed text-ink-600">{formConfig.description}</p>
-        </div>
+        <SectionHeader id="staff-heading" eyebrow="التقديم كعاملة رعاية طفولة — مفتوح الآن" title={formConfig.title} description={formConfig.description} live />
 
-        <form onSubmit={handleSubmit} noValidate className="mx-auto mt-10 max-w-3xl rounded-3xl bg-white p-6 shadow-card sm:p-8">
-          <h3 className="font-display text-lg font-bold text-ink-800">بيانات المتقدمة</h3>
+        <form onSubmit={handleSubmit} noValidate className="mx-auto mt-14 max-w-3xl rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-inset ring-ink-100/80 sm:p-10 lg:mt-16">
+          <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-ink-800 sm:text-xl"><span>بيانات المتقدمة</span><span aria-hidden className="h-px flex-1 bg-ink-100" /></h3>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             <FieldWrapper label="الاسم" id="fullName" required error={errors.fullName}>
@@ -261,7 +251,7 @@ export default function StaffRegistration() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-raspberry-500 px-8 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-raspberry-600 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-700"
+            className="mt-10 inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-8 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_28px_-14px_rgba(180,39,96,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-raspberry-500"
           >
             {isSubmitting ? (
               <>
@@ -275,7 +265,7 @@ export default function StaffRegistration() {
               </>
             )}
           </button>
-          <p className="mt-4 text-center text-xs text-ink-400">بياناتك محمية ولن تُشارك خارج نطاق إدارة المركز وشركة حلول الطفولة.</p>
+          <p className="mt-4 text-center text-xs leading-relaxed text-ink-400">بياناتك محمية ولن تُشارك خارج نطاق إدارة المركز وشركة حلول الطفولة.</p>
         </form>
       </Container>
     </section>

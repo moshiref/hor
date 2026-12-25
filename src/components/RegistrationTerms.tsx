@@ -54,15 +54,15 @@ const TERMS: { title: string; intro?: string; items: string[] }[] = [
 export default function RegistrationTerms() {
   return (
     <div
-      className="mt-4 max-h-80 overflow-y-auto rounded-2xl border border-ink-100 bg-cream-50 p-4 sm:p-5"
+      className="mt-5 max-h-80 overflow-y-auto rounded-2xl bg-cream-50 p-5 ring-1 ring-inset ring-cream-300 sm:p-6"
       tabIndex={0}
       aria-label="شروط وأحكام التسجيل"
     >
       <div className="space-y-5">
         {TERMS.map((section) => (
           <section key={section.title}>
-            <h4 className="font-display text-sm font-bold text-ink-800 sm:text-base">{section.title}</h4>
-            <ol className="mt-2 list-decimal space-y-1.5 ps-5 text-sm leading-relaxed text-ink-600 marker:text-ink-400">
+            <h4 className="font-display text-sm font-semibold text-ink-800 sm:text-base">{section.title}</h4>
+            <ol className="mt-2 list-decimal space-y-1.5 ps-5 text-sm leading-[1.9] text-ink-500 marker:text-amber-600">
               {section.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

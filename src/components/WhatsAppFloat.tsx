@@ -27,13 +27,13 @@ export default function WhatsAppFloat() {
         rel="noopener noreferrer"
         aria-label={cfg.hoverText}
         title={cfg.hoverText}
-        className="group pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#20BD5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:h-[60px] sm:w-[60px]"
+        className="group pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-[#1FAF55] text-white shadow-[0_16px_32px_-12px_rgba(31,175,85,0.65)] ring-4 ring-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1A9A4A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FAF55] sm:h-[60px] sm:w-[60px]"
         style={{ animation: 'waFadeIn 0.35s ease-out' }}
       >
         {/* Tooltip — يظهر عند Hover/Focus فقط، بدون JS */}
         <span
           role="tooltip"
-          className="pointer-events-none absolute bottom-1/2 right-full me-3 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-ink-800 px-4 py-2 text-sm font-medium text-white shadow-md group-hover:inline-flex group-focus-visible:inline-flex"
+          className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-ink-800 px-4 py-2 text-sm font-medium text-white shadow-md group-hover:inline-flex group-focus-visible:inline-flex"
         >
           {cfg.hoverText}
         </span>

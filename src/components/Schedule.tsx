@@ -1,88 +1,95 @@
-import { Bus, Clock3, MapPin } from 'lucide-react'
+import { Bus, Clock3, MapPin, Moon, Sun } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
-import { Card } from '@/components/ui/Card'
 import { GlassIcon } from '@/components/ui/GlassIcon'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Reveal } from '@/components/effects/Reveal'
-import { Spotlight } from '@/components/effects/Spotlight'
-import { DecorOrbs } from '@/components/effects/DecorOrbs'
-import { useMouseParallax } from '@/hooks/useMouseParallax'
 import { siteContentService } from '@/services/site.service'
+import { cn } from '@/lib/utils'
+
+const periodIcon: Record<string, LucideIcon> = { morning: Sun, evening: Moon }
 
 export default function Schedule() {
   const scheduleContent = siteContentService.getSchedule()
-  const parallaxRef = useMouseParallax(10)
-  return (
-    <section
-      id="schedule"
-      ref={parallaxRef as unknown as React.RefObject<HTMLDivElement>}
-      className="group/schedule relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-28"
-      aria-labelledby="schedule-heading"
-    >
-      <Spotlight />
-      <DecorOrbs
-        orbs={[
-          { tone: 'teal', size: 64, pos: { top: '25%', left: '-20px' }, depth: 1.1, float: 'float-b' },
-          { tone: 'raspberry', size: 30, pos: { bottom: '18%', right: '40px' }, depth: 0.8 },
-        ]}
-      />
-      <Container className="relative z-10">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3.5 py-1 text-xs font-bold tracking-wide text-amber-700 ring-1 ring-amber-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden />
-              المواعيد والفترات
-            </p>
-            <h2 id="schedule-heading" className="font-display bg-gradient-to-l from-amber-600 via-amber-500 to-raspberry-500 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-              {scheduleContent.title}
-            </h2>
-            <div aria-hidden className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-l from-amber-400 to-raspberry-400" />
-            <p className="mt-4 text-lg leading-relaxed text-ink-600">{scheduleContent.description}</p>
-          </div>
-        </Reveal>
+  const extras = [
+    { item: scheduleContent.extras[0], Icon: MapPin, tone: 'amber' as const },
+    { item: scheduleContent.extras[1], Icon: Bus, tone: 'raspberry' as const },
+  ].filter((e) => e.item)
 
-        {/* Two periods + two extras — mobile-first, very clear */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {scheduleContent.periods.map((period, i) => (
-            <Reveal key={period.id} delay={i * 90}>
-              <Card padding="lg" hover className="group text-center md:text-right">
-                <div className="flex flex-col items-center gap-3 md:flex-row md:items-start">
-                  <GlassIcon variant="teal" size="md">
-                    <Clock3 size={22} aria-hidden />
-                  </GlassIcon>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-ink-800">{period.title}</h3>
-                    <p className="mt-1 text-sm font-semibold text-teal-600">{period.time}</p>
-                    <p className="mt-1 text-sm text-ink-600">{period.note}</p>
+  return (
+    <section id="schedule" className="relative scroll-mt-20 bg-cream-100 py-24 sm:py-32" aria-labelledby="schedule-heading">
+      <Container>
+        <SectionHeader
+          id="schedule-heading"
+          eyebrow="المواعيد والفترات"
+          title={scheduleContent.title}
+          description={scheduleContent.description}
+        />
+
+        {/* Two periods — a light/dark pair, like day and evening */}
+        <div className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2 lg:mt-16">
+          {scheduleContent.periods.map((period, i) => {
+            const dark = i % 2 === 1
+            const Icon = periodIcon[period.id] ?? Clock3
+            return (
+              <Reveal key={period.id} delay={i * 100} className="h-full">
+                <article
+                  className={cn(
+                    'group relative h-full overflow-hidden rounded-[1.75rem] p-8 sm:p-10',
+                    dark ? 'bg-teal-900 text-white' : 'bg-white ring-1 ring-inset ring-cream-300',
+                  )}
+                >
+                  {dark && <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />}
+                  <div
+                    aria-hidden
+                    className={cn(
+                      'absolute -left-16 -top-16 h-48 w-48 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-110',
+                      dark ? 'bg-teal-400/20' : 'bg-amber-100',
+                    )}
+                  />
+                  <div className="relative flex h-full flex-col">
+                    <span
+                      className={cn(
+                        'flex h-14 w-14 items-center justify-center rounded-full ring-1 ring-inset transition-transform duration-700 group-hover:rotate-12',
+                        dark ? 'bg-white/10 text-amber-300 ring-white/15' : 'bg-amber-50 text-amber-600 ring-amber-100',
+                      )}
+                    >
+                      <Icon size={24} strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <h3 className={cn('mt-10 font-display text-[1.65rem] font-semibold', dark ? 'text-white' : 'text-ink-800')}>
+                      {period.title}
+                    </h3>
+                    <p
+                      className={cn(
+                        'mt-4 inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium',
+                        dark ? 'bg-white/10 text-teal-100' : 'bg-teal-50 text-teal-700',
+                      )}
+                    >
+                      <Clock3 size={14} aria-hidden />
+                      {period.time}
+                    </p>
+                    <p className={cn('mt-5 text-[1rem] leading-relaxed', dark ? 'text-white/70' : 'text-ink-400')}>{period.note}</p>
                   </div>
-                </div>
-              </Card>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <Reveal delay={180}>
-            <Card padding="lg" hover className="group flex items-start gap-4">
-              <GlassIcon variant="amber" size="md">
-                <MapPin size={22} aria-hidden />
-              </GlassIcon>
-              <div>
-                <h3 className="font-display text-base font-bold text-ink-800">{scheduleContent.extras[0].title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-600">{scheduleContent.extras[0].description}</p>
+        <div className="mx-auto mt-5 grid max-w-5xl gap-5 md:grid-cols-2">
+          {extras.map(({ item, Icon, tone }, i) => (
+            <Reveal key={item.id ?? i} delay={180 + i * 80}>
+              <div className="group flex items-start gap-5 rounded-[1.5rem] bg-white/60 p-6 ring-1 ring-inset ring-cream-300 transition-colors duration-500 hover:bg-white sm:p-7">
+                <GlassIcon variant={tone} size="md">
+                  <Icon size={21} strokeWidth={1.75} aria-hidden />
+                </GlassIcon>
+                <div>
+                  <h3 className="font-display text-[1.05rem] font-semibold text-ink-800">{item.title}</h3>
+                  <p className="mt-1.5 text-[0.95rem] leading-[1.85] text-ink-400">{item.description}</p>
+                </div>
               </div>
-            </Card>
-          </Reveal>
-          <Reveal delay={260}>
-            <Card padding="lg" hover className="group flex items-start gap-4">
-              <GlassIcon variant="raspberry" size="md">
-                <Bus size={22} aria-hidden />
-              </GlassIcon>
-              <div>
-                <h3 className="font-display text-base font-bold text-ink-800">{scheduleContent.extras[1].title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-600">{scheduleContent.extras[1].description}</p>
-              </div>
-            </Card>
-          </Reveal>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>

@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'light'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -12,11 +12,27 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   rightIcon?: ReactNode
 }
 
+const base =
+  'group/btn relative inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-[background-color,color,box-shadow,transform,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
+
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    'bg-raspberry-500 text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_10px_24px_-10px_rgba(180,39,96,0.55)] hover:bg-raspberry-600 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_16px_32px_-12px_rgba(180,39,96,0.6)] focus-visible:outline-raspberry-500',
+  secondary:
+    'bg-white/70 text-ink-800 ring-1 ring-inset ring-ink-200 backdrop-blur hover:bg-white hover:ring-ink-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-ink-700',
+  ghost: 'text-ink-600 hover:bg-ink-50 hover:text-raspberry-600 focus-visible:outline-raspberry-500',
+  light: 'bg-white text-ink-800 hover:-translate-y-0.5 hover:bg-cream-50 hover:shadow-lg focus-visible:outline-white',
+}
+
+const sizes: Record<ButtonSize, string> = {
+  sm: 'h-10 px-5 text-sm',
+  md: 'h-12 px-7 text-[0.95rem]',
+  lg: 'h-14 px-8 text-base',
+}
+
 /**
  * Design System Button — single source for all CTAs.
- * - Variants map to brand tokens (raspberry primary)
- * - Full keyboard + focus support
- * - Loading state prevents double submit (forms)
+ * Loading state prevents double submit (forms).
  */
 export function Button({
   variant = 'primary',
@@ -29,23 +45,6 @@ export function Button({
   disabled,
   ...props
 }: Props) {
-  const base =
-    'group/btn relative inline-flex items-center justify-center overflow-hidden rounded-full font-bold transition-all duration-300 will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]'
-
-  const variants: Record<ButtonVariant, string> = {
-    primary:
-      'bg-raspberry-500 text-white shadow-[0_6px_16px_rgba(196,28,99,0.24)] hover:bg-raspberry-600 hover:shadow-[0_10px_28px_rgba(196,28,99,0.30)] focus-visible:outline-raspberry-700 before:absolute before:inset-0 before:translate-x-[-100%] before:bg-gradient-to-r before:from-transparent before:via-white/15 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-[100%]',
-    secondary:
-      'border-2 border-ink-700 text-ink-700 hover:bg-ink-700 hover:text-white hover:shadow-[0_8px_20px_rgba(23,35,60,0.12)] focus-visible:outline-ink-700',
-    ghost: 'text-ink-600 hover:text-raspberry-600 hover:bg-ink-50 focus-visible:outline-raspberry-500',
-  }
-
-  const sizes: Record<ButtonSize, string> = {
-    sm: 'px-5 py-2 text-sm',
-    md: 'px-8 py-3.5 text-base',
-    lg: 'px-10 py-4 text-lg',
-  }
-
   return (
     <button
       className={cn(base, variants[variant], sizes[size], className)}
@@ -82,23 +81,6 @@ export function ButtonLink({
   variant?: ButtonVariant
   size?: ButtonSize
 }) {
-  const base =
-    'group/btn relative inline-flex items-center justify-center overflow-hidden rounded-full font-bold transition-all duration-300 will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]'
-
-  const variants: Record<ButtonVariant, string> = {
-    primary:
-      'bg-raspberry-500 text-white shadow-[0_6px_16px_rgba(196,28,99,0.24)] hover:bg-raspberry-600 hover:shadow-[0_10px_28px_rgba(196,28,99,0.30)] focus-visible:outline-raspberry-700 before:absolute before:inset-0 before:translate-x-[-100%] before:bg-gradient-to-r before:from-transparent before:via-white/15 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-[100%]',
-    secondary:
-      'border-2 border-ink-700 text-ink-700 hover:bg-ink-700 hover:text-white hover:shadow-[0_8px_20px_rgba(23,35,60,0.12)] focus-visible:outline-ink-700',
-    ghost: 'text-ink-600 hover:text-raspberry-600 hover:bg-ink-50 focus-visible:outline-raspberry-500',
-  }
-
-  const sizes: Record<ButtonSize, string> = {
-    sm: 'px-5 py-2 text-sm',
-    md: 'px-8 py-3.5 text-base',
-    lg: 'px-10 py-4 text-lg',
-  }
-
   return (
     <a className={cn(base, variants[variant], sizes[size], className)} {...props}>
       {children}

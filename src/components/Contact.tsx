@@ -1,9 +1,7 @@
 import { MessageCircle, Phone } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Reveal } from '@/components/effects/Reveal'
-import { Spotlight } from '@/components/effects/Spotlight'
-import { DecorOrbs } from '@/components/effects/DecorOrbs'
-import { useMouseParallax } from '@/hooks/useMouseParallax'
 import { getSiteConfig } from '@/lib/siteStore'
 import { siteContentService } from '@/services/site.service'
 
@@ -11,74 +9,53 @@ export default function Contact() {
   const siteConfig = getSiteConfig()
   const contactSection = siteContentService.getContact()
   const rawPhone = siteConfig.contact.phone ?? '0547893386'
-  // Display with LTR isolate to avoid RTL flipping
   const displayPhone = rawPhone
 
-  const parallaxRef = useMouseParallax(10)
   return (
-    <section
-      id="contact"
-      ref={parallaxRef as unknown as React.RefObject<HTMLDivElement>}
-      className="group/contact relative scroll-mt-20 overflow-hidden bg-cream-50 py-20 sm:py-28"
-      aria-labelledby="contact-heading"
-    >
-      <Spotlight />
-      <DecorOrbs
-        orbs={[
-          { tone: 'raspberry', size: 60, pos: { top: '20%', right: '-18px' }, depth: 1.1 },
-          { tone: 'teal', size: 30, pos: { bottom: '25%', left: '40px' }, depth: 0.8, float: 'float-b' },
-        ]}
-      />
-      <Container className="relative z-10">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-ink-50 px-3.5 py-1 text-xs font-bold tracking-wide text-ink-700 ring-1 ring-ink-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-              تواصل معنا
-            </p>
-            <h2 id="contact-heading" className="font-display bg-gradient-to-l from-ink-800 to-teal-600 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-              {contactSection.title}
-            </h2>
-            <div aria-hidden className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-l from-ink-600 to-teal-400" />
-            <p className="mt-4 text-lg leading-relaxed text-ink-600">{contactSection.description}</p>
-          </div>
-        </Reveal>
+    <section id="contact" className="relative scroll-mt-20 bg-cream-100 py-24 sm:py-32" aria-labelledby="contact-heading">
+      <Container>
+        <SectionHeader id="contact-heading" eyebrow="تواصل معنا" title={contactSection.title} description={contactSection.description} />
 
         <Reveal delay={120}>
-          <div className="card-luxury mx-auto mt-10 max-w-xl rounded-3xl border border-ink-100 bg-white p-8 shadow-card sm:p-10">
-          <div className="text-center">
-            <p className="text-sm font-medium text-ink-400">{contactSection.phoneLabel}</p>
-            <p className="mt-2 flex items-center justify-center gap-2">
-              <Phone size={20} className="text-teal-600" aria-hidden />
-              {/* bdi + dir ltr prevents RTL mirroring of numbers */}
-              <bdi dir="ltr" className="font-display text-2xl font-bold tracking-wide text-ink-800">
-                {displayPhone}
-              </bdi>
-            </p>
-          </div>
+          <div className="mx-auto mt-14 grid max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-inset ring-ink-100/80 md:grid-cols-[0.95fr_1.05fr] lg:mt-16">
+            {/* Phone panel */}
+            <div className="relative overflow-hidden bg-teal-900 p-8 text-center text-white sm:p-10 md:text-right">
+              <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />
+              <div aria-hidden className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-teal-400/20 blur-3xl" />
+              <div className="relative flex h-full flex-col items-center justify-center md:items-start">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-amber-300 ring-1 ring-inset ring-white/15">
+                  <Phone size={20} aria-hidden />
+                </span>
+                <p className="mt-8 text-sm font-medium text-white/60">{contactSection.phoneLabel}</p>
+                {/* bdi + dir ltr prevents RTL mirroring of numbers */}
+                <bdi dir="ltr" className="mt-2 block font-display text-[2rem] font-semibold tracking-wider text-white sm:text-[2.25rem]">
+                  {displayPhone}
+                </bdi>
+              </div>
+            </div>
 
-          <div className="mt-8 flex flex-col gap-3">
-            <a
-              href={siteConfig.social.whatsappChannel ?? 'https://wa.me/966547893386'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 text-base font-bold text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
-            >
-              <MessageCircle size={20} aria-hidden />
-              {contactSection.whatsappButtonLabel}
-            </a>
-            <a
-              href={`tel:+${(siteConfig.contact.phone ?? '0547893386').replace(/^0/, '966')}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink-700 px-8 py-3.5 text-base font-bold text-ink-700 transition-colors hover:bg-ink-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700"
-            >
-              <Phone size={18} aria-hidden />
-              {contactSection.callButtonLabel}
-            </a>
-          </div>
-
-          <p className="mt-6 text-center text-xs leading-relaxed text-ink-400">
-            يتم فتح واتساب مباشرة على الرقم الموحد. لا يتم جمع أي بيانات عبر هذه الروابط.
-          </p>
+            {/* Actions */}
+            <div className="flex flex-col justify-center gap-3 p-8 sm:p-10">
+              <a
+                href={siteConfig.social.whatsappChannel ?? 'https://wa.me/966547893386'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#1FAF55] px-8 text-base font-semibold text-white shadow-[0_14px_28px_-14px_rgba(31,175,85,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1A9A4A] focus-visible:outline-[#1FAF55]"
+              >
+                <MessageCircle size={20} aria-hidden />
+                {contactSection.whatsappButtonLabel}
+              </a>
+              <a
+                href={`tel:+${(siteConfig.contact.phone ?? '0547893386').replace(/^0/, '966')}`}
+                className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-white px-8 text-base font-semibold text-ink-800 ring-1 ring-inset ring-ink-200 transition-all duration-300 hover:-translate-y-0.5 hover:ring-ink-300 hover:shadow-md focus-visible:outline-ink-700"
+              >
+                <Phone size={18} aria-hidden />
+                {contactSection.callButtonLabel}
+              </a>
+              <p className="mt-4 text-center text-xs leading-relaxed text-ink-400">
+                يتم فتح واتساب مباشرة على الرقم الموحد. لا يتم جمع أي بيانات عبر هذه الروابط.
+              </p>
+            </div>
           </div>
         </Reveal>
       </Container>

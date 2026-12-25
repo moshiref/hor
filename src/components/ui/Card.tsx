@@ -7,28 +7,27 @@ type Props = HTMLAttributes<HTMLDivElement> & {
 }
 
 /**
- * Card — premium surface with layered depth.
- * Hover: subtle lift + tinted shadow + border highlight.
+ * Card — quiet white surface with a hairline ring. Hover: soft lift.
  */
 export function Card({ padding = 'md', hover = false, className, children, ...props }: Props) {
   const paddings = {
-    sm: 'p-4',
-    md: 'p-5',
-    lg: 'p-6 sm:p-8',
+    sm: 'p-5',
+    md: 'p-6',
+    lg: 'p-7 sm:p-8',
   }
 
   return (
     <div
       className={cn(
-        'card-luxury group relative rounded-2xl border border-ink-100 bg-white shadow-card overflow-hidden',
-        'before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-br before:from-white/60 before:to-transparent before:opacity-0 before:transition-opacity before:duration-500 hover:before:opacity-100',
+        'group relative overflow-hidden rounded-3xl bg-white ring-1 ring-ink-100/80',
+        'transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
         paddings[padding],
-        hover && 'hover:shadow-[0_16px_36px_rgba(23,35,60,0.10),0_4px_14px_rgba(23,35,60,0.06)]',
+        hover && 'hover:-translate-y-1 hover:shadow-lift',
         className,
       )}
       {...props}
     >
-      <div className="relative z-10">{children}</div>
+      {children}
     </div>
   )
 }
@@ -36,10 +35,7 @@ export function Card({ padding = 'md', hover = false, className, children, ...pr
 export function CardIcon({ className, children, ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
-      className={cn(
-        'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform group-hover:scale-[1.06] group-hover:-rotate-1',
-        className,
-      )}
+      className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-teal-600', className)}
       {...props}
     >
       {children}

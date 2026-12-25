@@ -8,20 +8,15 @@ type Props = HTMLAttributes<HTMLDivElement> & {
 }
 
 /**
- * Reveal — staggered scroll reveal wrapper. Children fade + rise when entering viewport.
- * Disabled automatically when prefers-reduced-motion.
+ * Reveal — gentle fade + rise when the element enters the viewport.
+ * Shown immediately when prefers-reduced-motion is set (see useReveal / index.css).
  */
 export function Reveal({ delay = 0, stagger = 0, className, children, style, ...props }: Props) {
   const { ref, visible } = useReveal<HTMLDivElement>()
   return (
     <div
       ref={ref as React.RefObject<HTMLDivElement>}
-      className={cn(
-        'will-change-transform transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'reveal-3d',
-        visible ? 'is-visible opacity-100' : 'opacity-0',
-        className,
-      )}
+      className={cn('reveal', visible && 'is-visible', className)}
       style={{ transitionDelay: `${delay + stagger}ms`, ...style }}
       {...props}
     >

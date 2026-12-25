@@ -1,203 +1,220 @@
 @import "tailwindcss";
 
+/* =====================================================================
+   Hor Al-Ain — Design System
+   Palette derived from the logo, refined for a premium, calm feel:
+   raspberry (brand) · petrol teal (trust / dark surfaces) · saffron (accent)
+   on warm ivory. Token names are unchanged so the admin keeps working.
+   ===================================================================== */
 @theme {
-  --font-display: "El Messiri", "Almarai", sans-serif;
-  --font-body: "Almarai", "El Messiri", sans-serif;
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
 
-  /* Ink navy — trust, headings, primary text */
-  --color-ink-50: #F2F5F9;
-  --color-ink-100: #E3E9F1;
-  --color-ink-200: #C6D1E0;
-  --color-ink-300: #8E9DB8;
-  --color-ink-400: #4A5D82;
-  --color-ink-500: #3A4D73;
-  --color-ink-600: #2A3D63;
-  --color-ink-700: #1F2E4D;
-  --color-ink-800: #17233C;
-  --color-ink-900: #101A2E;
+  /* Ink — headings & body text */
+  --color-ink-50: #F4F5F8;
+  --color-ink-100: #E7E9EF;
+  --color-ink-200: #CDD1DC;
+  --color-ink-300: #9BA2B4;
+  --color-ink-400: #5F6880;
+  --color-ink-500: #4A5269;
+  --color-ink-600: #383F56;
+  --color-ink-700: #272E44;
+  --color-ink-800: #1B2135;
+  --color-ink-900: #111627;
 
-  /* Raspberry — primary brand accent, from the logo's pink figure */
-  --color-raspberry-50: #FDF1F5;
-  --color-raspberry-100: #FBE1EA;
-  --color-raspberry-200: #F5BCD3;
-  --color-raspberry-300: #EA7DAA;
-  --color-raspberry-400: #DB3E80;
-  --color-raspberry-500: #C41C63;
-  --color-raspberry-600: #A9154F;
-  --color-raspberry-700: #871040;
+  /* Raspberry — primary brand colour (logo's pink figure), deepened */
+  --color-raspberry-50: #FCF2F6;
+  --color-raspberry-100: #F8E2EB;
+  --color-raspberry-200: #F0C0D3;
+  --color-raspberry-300: #E290B2;
+  --color-raspberry-400: #CF5287;
+  --color-raspberry-500: #B42760;
+  --color-raspberry-600: #991D51;
+  --color-raspberry-700: #7C1743;
+  --color-raspberry-800: #5E1233;
 
-  /* Amber — warm secondary accent, from the logo's pencil */
-  --color-amber-50: #FDF6EA;
-  --color-amber-100: #FBEAD0;
-  --color-amber-200: #F6D9A6;
-  --color-amber-300: #EFC272;
-  --color-amber-400: #E7B154;
-  --color-amber-500: #DE9F35;
-  --color-amber-600: #BD8323;
-  --color-amber-700: #9A6918;
-  --color-amber-800: #7A5213;
+  /* Saffron — restrained warm accent (logo's pencil) */
+  --color-amber-50: #FCF7EC;
+  --color-amber-100: #F7EBD0;
+  --color-amber-200: #EFD8A3;
+  --color-amber-300: #E5C06F;
+  --color-amber-400: #DAAA49;
+  --color-amber-500: #C9932F;
+  --color-amber-600: #A87824;
+  --color-amber-700: #865E1C;
+  --color-amber-800: #664716;
 
-  /* Teal — tertiary accent, from the logo's blue figure */
-  --color-teal-50: #EFF7FA;
-  --color-teal-100: #DCEEF3;
-  --color-teal-200: #B5DAE6;
-  --color-teal-300: #7CB8CC;
-  --color-teal-400: #3E90AC;
-  --color-teal-500: #2C7D99;
-  --color-teal-600: #1E6A85;
-  --color-teal-700: #17546A;
+  /* Petrol teal — secondary colour (logo's blue figure), calm & trustworthy */
+  --color-teal-50: #EEF6F7;
+  --color-teal-100: #D9EBEE;
+  --color-teal-200: #B0D5DC;
+  --color-teal-300: #79B4C0;
+  --color-teal-400: #418E9F;
+  --color-teal-500: #267181;
+  --color-teal-600: #1C5B68;
+  --color-teal-700: #164954;
+  --color-teal-800: #103842;
+  --color-teal-900: #0B2B33;
+  --color-teal-950: #071E24;
 
-  /* Warm neutral background */
-  --color-cream-50: #FDFBF8;
-  --color-cream-100: #FAF6F0;
-  --color-cream-200: #F3ECE1;
+  /* Warm ivory / sand neutrals */
+  --color-cream-50: #FDFBF7;
+  --color-cream-100: #FAF6EF;
+  --color-cream-200: #F3ECE0;
+  --color-cream-300: #E8DECC;
 
-  /* Design System — Radius */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-3xl: 2rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
   --radius-full: 9999px;
 
-  /* Design System — Shadows */
-  --shadow-sm: 0 1px 2px rgba(23, 35, 60, 0.06);
-  --shadow-md: 0 4px 12px rgba(23, 35, 60, 0.08);
-  --shadow-lg: 0 10px 30px -12px rgba(23, 35, 60, 0.25);
-  --shadow-card: 0 2px 10px rgba(23, 35, 60, 0.06);
+  /* Soft, low, warm shadows — used sparingly */
+  --shadow-sm: 0 1px 2px rgba(27, 33, 53, 0.05);
+  --shadow-md: 0 6px 18px -6px rgba(27, 33, 53, 0.10);
+  --shadow-lg: 0 24px 48px -24px rgba(27, 33, 53, 0.22);
+  --shadow-card: 0 1px 2px rgba(27, 33, 53, 0.04), 0 8px 24px -12px rgba(27, 33, 53, 0.08);
+  --shadow-lift: 0 2px 4px rgba(27, 33, 53, 0.04), 0 22px 44px -20px rgba(27, 33, 53, 0.20);
 
-  /* Design System — Motion */
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
   --duration-normal: 250ms;
 }
 
+/* ================= Base ================= */
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--color-cream-100);
   color: var(--color-ink-800);
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-.font-display {
+h1, h2, h3, h4 {
   font-family: var(--font-display);
+  text-wrap: balance;
 }
 
-/* Focus ring — unified across the product */
+p { text-wrap: pretty; }
+
+.font-display { font-family: var(--font-display); }
+
 *:focus-visible {
   outline: 2px solid var(--color-raspberry-500);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-/* Selection */
 ::selection {
   background-color: var(--color-raspberry-100);
-  color: var(--color-raspberry-700);
+  color: var(--color-raspberry-800);
 }
 
-/* ================= Luxury Motion System ================= */
-@keyframes luxury-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(196,28,99,0.10), 0 4px 16px rgba(222,159,53,0.09), 0 2px 8px rgba(30,106,133,0.07), inset 0 1px 0 rgba(255,255,255,0.95); }
-  50% { transform: scale(1.012); box-shadow: 0 16px 48px rgba(196,28,99,0.14), 0 8px 24px rgba(222,159,53,0.12), 0 4px 12px rgba(30,106,133,0.09), inset 0 1px 0 rgba(255,255,255,1); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(27, 33, 53, 0.16); border-radius: 9999px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+section { position: relative; }
+
+/* ================= Brand motifs ================= */
+
+/* Khatim (8-point star) lattice — a quiet nod to Saudi geometry.
+   Used only on dark surfaces at very low opacity. */
+.pattern-khatim {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='21' y='21' width='22' height='22'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h10M54 32h10M32 0v10M32 54v10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+.pattern-khatim-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231B2135' stroke-width='1'%3E%3Crect x='21' y='21' width='22' height='22'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h10M54 32h10M32 0v10M32 54v10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Arch — the signature frame shape */
+.arch { border-radius: 999px 999px 2rem 2rem; isolation: isolate; }
+
+/* ================= Motion ================= */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes arch-reveal {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes img-settle {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes draw-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 @keyframes pulse-ring {
-  0% { transform: scale(0.92); opacity: 0.50; }
-  100% { transform: scale(1.14); opacity: 0; }
+  0% { transform: scale(0.92); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 0; }
 }
 @keyframes pulse-dot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.15); opacity: 0.85; }
-}
-@keyframes float-a {
-  0%, 100% { transform: translateY(0) rotate(-0.9deg); }
-  50% { transform: translateY(-9px) rotate(0.6deg); }
-}
-@keyframes float-b {
-  0%, 100% { transform: translateY(0) rotate(0.6deg); }
-  50% { transform: translateY(-13px) rotate(-0.9deg); }
-}
-@keyframes float-c {
-  0%, 100% { transform: translateY(0) rotate(-0.5deg); }
-  50% { transform: translateY(-7px) rotate(1deg); }
-}
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
+  50% { transform: scale(1.18); opacity: 0.8; }
 }
 @keyframes reveal-up {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.luxury-pulse { animation: luxury-pulse 3.8s ease-in-out infinite; }
-.pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.4,0,0.6,1) infinite; }
-.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
-.float-a { animation: float-a 5.4s ease-in-out infinite; will-change: transform; }
-.float-b { animation: float-b 6.2s ease-in-out infinite 0.6s; will-change: transform; }
-.float-c { animation: float-c 4.8s ease-in-out infinite 1.1s; will-change: transform; }
 
-/* Glass badge — premium 3D glass surface */
-.glass-badge {
-  backdrop-filter: blur(16px) saturate(1.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  border: 1px solid rgba(255,255,255,0.62);
-  box-shadow: 0 10px 28px rgba(23,35,60,0.08), 0 2px 8px rgba(23,35,60,0.06), inset 0 1px 0 rgba(255,255,255,0.92);
-}
-
-/* Hero orbit — allow badges to extend beyond container without clipping */
-.hero-orbit {
-  overflow: visible;
-}
-
-/* Card hover elevation + glow + 3D tilt (vars set by CardTilt3D) */
-.card-luxury {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
-  transition: transform 440ms cubic-bezier(0.22,1,0.36,1), box-shadow 440ms ease, border-color 440ms ease;
-}
-.card-luxury.is-tilting {
-  transition: transform 140ms ease-out, box-shadow 440ms ease, border-color 440ms ease;
-}
-.card-luxury::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
+/* Page-load entrance (hero). Stagger with --d. */
+.enter {
   opacity: 0;
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,0.55), rgba(255,255,255,0.12) 35%, transparent 65%);
-  transition: opacity 400ms ease;
+  animation: enter-up 0.9s var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 0ms);
 }
-.card-luxury.is-tilting::after { opacity: 1; }
-.card-luxury:hover {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
-  box-shadow: 0 20px 40px -14px rgba(23,35,60,0.15), 0 8px 16px rgba(196,28,99,0.05), inset 0 1px 0 rgba(255,255,255,0.9);
-  border-color: rgba(196,28,99,0.13) !important;
+.enter-fade {
+  opacity: 0;
+  animation: enter-fade 1.2s ease forwards;
+  animation-delay: var(--d, 0ms);
 }
+.arch-reveal {
+  animation: arch-reveal 1.2s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.img-settle { animation: img-settle 2.4s var(--ease-out-expo) both; }
+.draw-line path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1.1s var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 600ms);
+}
+.float-soft { animation: float-soft 6s ease-in-out infinite; }
+.pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
-/* 3D scroll entrance — used by <Reveal> */
-.reveal-3d {
-  transform: perspective(1200px) rotateX(9deg) translateY(28px) scale(0.98);
-  transform-origin: 50% 100%;
+/* Scroll reveal — used by <Reveal> */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
 }
-.reveal-3d.is-visible { transform: none; }
+.reveal.is-visible { opacity: 1; transform: none; }
 
 /* Scroll progress bar */
 .scroll-progress {
@@ -205,22 +222,31 @@ body {
   transform: scaleX(var(--progress, 0));
 }
 
-/* Smooth scrollbar */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgba(23,35,60,0.14); border-radius: 9999px; }
-::-webkit-scrollbar-track { background: transparent; }
+/* Animated underline for text links (RTL: grows from the right) */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ease-out-expo), color 0.2s ease;
+}
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
 
-/* Section subtle vignette */
-section { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .enter, .enter-fade, .reveal { opacity: 1 !important; transform: none !important; }
+  .arch-reveal { opacity: 1 !important; transform: none !important; }
+  .draw-line path { stroke-dashoffset: 0 !important; }
+}
 
 @media print {
-  header, aside, .no-print {
-    display: none !important;
-  }
-  body {
-    background: white !important;
-  }
-  main {
-    padding: 0 !important;
-  }
+  header, aside, .no-print { display: none !important; }
+  body { background: white !important; }
+  main { padding: 0 !important; }
 }

@@ -12,8 +12,6 @@ import Location from './components/Location'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
-import { GlobalCursorGlow } from '@/components/effects/GlobalCursorGlow'
-import { CardTilt3D } from '@/components/effects/CardTilt3D'
 import { ScrollProgress } from '@/components/effects/ScrollProgress'
 
 import { lazy, Suspense, useEffect, useState } from 'react'
@@ -59,9 +57,7 @@ function PublicSite() {
   }
 
   return (
-    <div className="relative min-h-screen bg-cream-100 overflow-clip">
-      <GlobalCursorGlow />
-      <CardTilt3D />
+    <div className="relative min-h-screen overflow-clip bg-cream-100">
       <ScrollProgress />
       <Navbar />
       <main className="relative z-10">{renderSections()}</main>

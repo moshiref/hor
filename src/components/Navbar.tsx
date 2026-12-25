@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useScrolled } from '@/hooks/useScrolled'
 import { useScrollLock } from '@/hooks/useScrollLock'
@@ -6,9 +6,38 @@ import { getSiteConfig } from '@/lib/siteStore'
 import { siteContentService } from '@/services/site.service'
 import { useImageUrl } from '@/hooks/useImageUrl'
 import { Container } from '@/components/ui/Container'
+import { LiveDot } from '@/components/ui/Motif'
+import { cn } from '@/lib/utils'
 
 const STAFF_HREF = '#staff-registration'
 const STAFF_LABEL = 'التقديم كعاملة رعاية طفولة'
+
+/** Highlights the nav link whose section is currently in view. */
+function useActiveSection(hrefs: string[]) {
+  const [active, setActive] = useState<string | null>(null)
+  const key = hrefs.join('|')
+
+  useEffect(() => {
+    const targets = key
+      .split('|')
+      .filter((h) => h.startsWith('#') && h.length > 1)
+      .map((h) => document.querySelector<HTMLElement>(h))
+      .filter((el): el is HTMLElement => !!el)
+    if (targets.length === 0) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    targets.forEach((t) => io.observe(t))
+    return () => io.disconnect()
+  }, [key])
+
+  return active
+}
 
 export default function Navbar() {
   const siteConfig = getSiteConfig()
@@ -30,141 +59,148 @@ export default function Navbar() {
   const navigation = siteContentService.getNavigation()
   const header = siteContentService.getHeader()
   const visibleLinks = navigation.filter((l) => l.isVisible !== false).sort((a, b) => a.order - b.order)
+  const active = useActiveSection(visibleLinks.map((l) => l.href))
+
+  const solid = isScrolled || isOpen
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
-        isScrolled
-          ? 'border-ink-100/70 bg-cream-50/92 shadow-[0_1px_0_0_rgba(23,35,60,0.06),0_8px_28px_rgba(23,35,60,0.07)] backdrop-blur-xl supports-[backdrop-filter]:bg-cream-50/80'
-          : 'border-transparent bg-cream-50/60 backdrop-blur-md'
-      }`}
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500',
+        solid
+          ? 'border-b border-ink-100/80 bg-cream-50/85 shadow-[0_10px_30px_-18px_rgba(27,33,53,0.18)] backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent',
+      )}
     >
       <Container>
-        <nav
-          aria-label="التنقل الرئيسي"
-          className="flex h-[4.5rem] items-center justify-between gap-3 py-3"
-        >
+        <nav aria-label="التنقل الرئيسي" className="flex h-[4.5rem] items-center justify-between gap-4 lg:h-[5rem]">
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raspberry-500"
+            className="group flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-offset-4"
           >
-            <img
-              src={logoUrl}
-              alt={`شعار ${siteConfig.name}`}
-              className="h-11 w-auto sm:h-12"
-              width={48}
-              height={48}
-            />
-            <span className="font-display text-lg font-semibold leading-tight text-ink-800 sm:text-xl">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-ink-100 transition-transform duration-500 group-hover:scale-105 sm:h-12 sm:w-12">
+              <img src={logoUrl} alt={`شعار ${siteConfig.name}`} className="h-8 w-auto sm:h-9" width={36} height={36} />
+            </span>
+            <span className="font-display text-[1.05rem] font-semibold leading-tight text-ink-800 sm:text-lg">
               {siteConfig.shortName}
-              <span className="block text-[0.65rem] font-medium tracking-tight text-ink-400">
-                {siteConfig.tagline}
-              </span>
+              <span className="block text-[0.7rem] font-normal text-ink-400">{siteConfig.tagline}</span>
             </span>
           </a>
 
-          {/* Desktop nav — premium hover */}
-          <ul className="hidden items-center gap-0.5 lg:flex">
-            {visibleLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="relative rounded-full px-3.5 py-2 text-[0.92rem] font-medium text-ink-600 transition-all duration-200 hover:bg-white hover:text-ink-800 hover:shadow-sm hover:ring-1 hover:ring-ink-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-500"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hidden items-center gap-2.5 md:flex">
-            {/* Primary header CTA — subtle */}
-            {header.isVisible && (
-              <a
-                href={header.ctaHref}
-                onClick={(e) => handleNavClick(e, header.ctaHref)}
-                className="hidden shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink-700 shadow-sm ring-1 ring-ink-200 transition-all hover:bg-ink-50 hover:ring-ink-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700 xl:inline-block"
-              >
-                {header.ctaLabel}
-              </a>
-            )}
-
-            {/* Featured Staff CTA — luxury gradient + live dot */}
-            <a
-              href={STAFF_HREF}
-              onClick={(e) => handleNavClick(e, STAFF_HREF)}
-              className="group relative inline-flex shrink-0 items-center gap-2.5 rounded-full bg-gradient-to-l from-raspberry-500 via-raspberry-500 to-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(196,28,99,0.28),0_2px_8px_rgba(222,159,53,0.18)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_10px_28px_rgba(196,28,99,0.34),0_4px_12px_rgba(222,159,53,0.22)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-600"
-            >
-              {/* live pulse dot */}
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" aria-hidden />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white/60 shadow-[0_0_8px_rgba(52,211,153,0.7)] pulse-dot" aria-hidden />
-              </span>
-              {STAFF_LABEL}
-              <span
-                aria-hidden
-                className="absolute inset-0 rounded-full bg-gradient-to-l from-white/0 via-white/10 to-white/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-            </a>
-          </div>
-
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            onClick={() => setIsOpen((v) => !v)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            aria-label={isOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raspberry-500 md:hidden"
-          >
-            {isOpen ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
-          </button>
-        </nav>
-      </Container>
-
-      {/* Mobile menu */}
-      <div
-        id="mobile-menu"
-        className={`grid overflow-hidden bg-cream-50 transition-[grid-template-rows] duration-300 ease-out md:hidden ${
-          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-        }`}
-      >
-        <div className="overflow-hidden border-t border-ink-100">
-          <Container>
-            <ul className="flex flex-col gap-1 py-4">
-              {visibleLinks.map((link) => (
+          {/* Desktop links */}
+          <ul className="hidden items-center gap-1 lg:flex">
+            {visibleLinks.map((link) => {
+              const isActive = active === link.href
+              return (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="block rounded-lg px-3 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-50 hover:text-raspberry-600"
+                    aria-current={isActive ? 'location' : undefined}
+                    className={cn(
+                      'relative block rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors duration-200',
+                      isActive ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900',
+                    )}
                   >
                     {link.label}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        'absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-raspberry-500 transition-all duration-300',
+                        isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
+                      )}
+                    />
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 md:flex">
+              {header.isVisible && (
+                <a
+                  href={header.ctaHref}
+                  onClick={(e) => handleNavClick(e, header.ctaHref)}
+                  className="hidden h-10 shrink-0 items-center rounded-full px-5 text-sm font-semibold text-ink-700 ring-1 ring-inset ring-ink-200 transition-all duration-300 hover:bg-white hover:ring-ink-300 xl:inline-flex"
+                >
+                  {header.ctaLabel}
+                </a>
+              )}
+
+              <a
+                href={STAFF_HREF}
+                onClick={(e) => handleNavClick(e, STAFF_HREF)}
+                className="inline-flex h-10 shrink-0 items-center gap-2.5 rounded-full bg-ink-800 px-5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-500 hover:shadow-[0_12px_24px_-12px_rgba(180,39,96,0.6)]"
+              >
+                <LiveDot />
+                {STAFF_LABEL}
+              </a>
+            </div>
+
+            {/* Menu toggle — shown until the full link bar fits */}
+            <button
+              type="button"
+              onClick={() => setIsOpen((v) => !v)}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              aria-label={isOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-800 ring-1 ring-inset ring-ink-200 transition-colors hover:bg-white lg:hidden"
+            >
+              {isOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            </button>
+          </div>
+        </nav>
+      </Container>
+
+      {/* Mobile / tablet menu */}
+      <div
+        id="mobile-menu"
+        className={cn(
+          'grid overflow-hidden transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden',
+          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+        )}
+      >
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overflow-x-hidden" inert={!isOpen}>
+          <Container>
+            <ul className="flex flex-col py-3">
+              {visibleLinks.map((link, i) => (
+                <li
+                  key={link.href}
+                  className={cn(
+                    'border-b border-ink-100/80 transition-all duration-500',
+                    isOpen ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
+                  )}
+                  style={{ transitionDelay: isOpen ? `${80 + i * 40}ms` : '0ms' }}
+                >
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    aria-current={active === link.href ? 'location' : undefined}
+                    className="flex items-center justify-between py-4 font-display text-lg font-medium text-ink-800 transition-colors hover:text-raspberry-600"
+                  >
+                    {link.label}
+                    <span aria-hidden className={cn('h-1.5 w-1.5 rounded-full', active === link.href ? 'bg-raspberry-500' : 'bg-transparent')} />
                   </a>
                 </li>
               ))}
-              {/* Mobile Staff CTA — featured */}
-              <li className="pt-3">
+              <li className="pt-5">
                 <a
                   href={STAFF_HREF}
                   onClick={(e) => handleNavClick(e, STAFF_HREF)}
-                  className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-raspberry-500 to-amber-500 px-5 py-3.5 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(196,28,99,0.25)]"
+                  className="flex h-13 items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-5 py-3.5 text-center text-[0.95rem] font-semibold text-white"
                 >
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white/60" />
-                  </span>
+                  <LiveDot />
                   {STAFF_LABEL} — مفتوح الآن
                 </a>
               </li>
               {header.isVisible && (
-                <li className="pt-2">
+                <li className="pb-5 pt-2.5">
                   <a
                     href={header.ctaHref}
                     onClick={(e) => handleNavClick(e, header.ctaHref)}
-                    className="block rounded-full bg-white px-5 py-3 text-center text-base font-bold text-ink-700 ring-1 ring-ink-200 transition-colors hover:bg-ink-50"
+                    className="block rounded-full bg-white px-5 py-3.5 text-center text-[0.95rem] font-semibold text-ink-800 ring-1 ring-inset ring-ink-200 transition-colors hover:bg-cream-50"
                   >
                     {header.ctaLabel}
                   </a>

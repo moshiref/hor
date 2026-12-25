@@ -1,59 +1,51 @@
 import { Check } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
-import { GlassIcon } from '@/components/ui/GlassIcon'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Reveal } from '@/components/effects/Reveal'
-import { Spotlight } from '@/components/effects/Spotlight'
-import { DecorOrbs } from '@/components/effects/DecorOrbs'
-import { useMouseParallax } from '@/hooks/useMouseParallax'
 import { siteContentService } from '@/services/site.service'
 
 export default function WhyUs() {
   const whyUsContent = siteContentService.getWhyUs()
-  const parallaxRef = useMouseParallax(10)
   return (
     <section
       id="why-us"
-      ref={parallaxRef as unknown as React.RefObject<HTMLDivElement>}
-      className="group/whyus relative scroll-mt-20 overflow-hidden bg-cream-50 py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-teal-900 py-24 text-white sm:py-32"
       aria-labelledby="whyus-heading"
     >
-      <Spotlight />
-      <DecorOrbs
-        orbs={[
-          { tone: 'amber', size: 80, pos: { bottom: '12%', right: '-28px' }, depth: 1.1, float: 'float-c' },
-          { tone: 'raspberry', size: 34, pos: { top: '20%', left: '50px' }, depth: 0.8 },
-          { tone: 'teal', size: 18, pos: { top: '55%', left: '30px' }, depth: 1.5, float: 'float-b', blur: true },
-        ]}
-      />
-      <Container className="relative z-10">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-ink-50 px-3.5 py-1 text-xs font-bold tracking-wide text-ink-700 ring-1 ring-ink-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-ink-600" aria-hidden />
-              مزايانا
-            </p>
-            <h2 id="whyus-heading" className="font-display bg-gradient-to-l from-ink-800 via-ink-700 to-teal-600 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-              {whyUsContent.title}
-            </h2>
-            <div aria-hidden className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-l from-ink-700 to-teal-400" />
-            <p className="mt-4 text-lg leading-relaxed text-ink-600">{whyUsContent.description}</p>
-          </div>
-        </Reveal>
+      <div aria-hidden className="pattern-khatim pointer-events-none absolute inset-0 opacity-[0.035]" />
+      <div aria-hidden className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-teal-500/20 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-raspberry-500/15 blur-[120px]" />
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
-          {whyUsContent.features.map((feature, i) => (
-            <Reveal key={feature.id} delay={i * 60}>
-              <div className="card-luxury group flex items-start gap-4 rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
-                <GlassIcon variant={i % 3 === 0 ? 'teal' : i % 3 === 1 ? 'raspberry' : 'amber'} size="sm" className="h-9 w-9 rounded-xl">
-                  <Check size={18} aria-hidden />
-                </GlassIcon>
-                <div>
-                  <h3 className="font-display text-base font-bold text-ink-800">{feature.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-600">{feature.description}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+      <Container className="relative">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <SectionHeader
+                id="whyus-heading"
+                eyebrow="مزايانا"
+                title={whyUsContent.title}
+                description={whyUsContent.description}
+                align="start"
+                tone="dark"
+              />
+            </div>
+          </div>
+
+          <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
+            {whyUsContent.features.map((feature, i) => (
+              <li key={feature.id}>
+                <Reveal delay={(i % 2) * 90} className="group flex h-full items-start gap-4 border-t border-white/10 py-7">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-300/10 text-amber-300 ring-1 ring-inset ring-amber-300/25 transition-colors duration-500 group-hover:bg-amber-300 group-hover:text-teal-900">
+                    <Check size={17} strokeWidth={2.25} aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[1.1rem] font-semibold text-white">{feature.title}</h3>
+                    <p className="mt-2 text-[0.95rem] leading-[1.85] text-white/65">{feature.description}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

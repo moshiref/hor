@@ -1,12 +1,9 @@
 import { BookOpen, Bus, Clock3, Eye, Heart, Languages, ShieldCheck, Sparkles, Target, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
-import { Card } from '@/components/ui/Card'
 import { GlassIcon } from '@/components/ui/GlassIcon'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Reveal } from '@/components/effects/Reveal'
-import { Spotlight } from '@/components/effects/Spotlight'
-import { DecorOrbs } from '@/components/effects/DecorOrbs'
-import { useMouseParallax } from '@/hooks/useMouseParallax'
 import { siteContentService } from '@/services/site.service'
 import type { FeatureIcon } from '@/types/content'
 
@@ -21,7 +18,7 @@ const iconMap: Record<FeatureIcon, LucideIcon> = {
   star: Sparkles,
 }
 
-const glassVariant: Record<FeatureIcon, 'raspberry' | 'teal' | 'amber' | 'ink'> = {
+const iconTone: Record<FeatureIcon, 'raspberry' | 'teal' | 'amber' | 'ink'> = {
   'book-open': 'raspberry',
   languages: 'teal',
   clock: 'amber',
@@ -34,102 +31,83 @@ const glassVariant: Record<FeatureIcon, 'raspberry' | 'teal' | 'amber' | 'ink'> 
 
 export default function About() {
   const content = siteContentService.getAbout()
-  const visibleFeatures = content.features
-    .filter((f) => f.isVisible)
-    .sort((a, b) => a.order - b.order)
-  const parallaxRef = useMouseParallax(12)
+  const visibleFeatures = content.features.filter((f) => f.isVisible).sort((a, b) => a.order - b.order)
 
   return (
-    <section
-      id="about"
-      ref={parallaxRef as unknown as React.RefObject<HTMLDivElement>}
-      className="group/about relative scroll-mt-20 overflow-hidden bg-cream-50 py-20 sm:py-28"
-      aria-labelledby="about-heading"
-    >
-      <Spotlight />
-      <DecorOrbs
-        orbs={[
-          { tone: 'amber', size: 70, pos: { top: '12%', left: '-24px' }, depth: 1.2 },
-          { tone: 'teal', size: 40, pos: { bottom: '14%', right: '28px' }, depth: 0.7, float: 'float-b' },
-          { tone: 'raspberry', size: 22, pos: { top: '30%', right: '60px' }, depth: 1.6, float: 'float-c', blur: true },
-        ]}
-      />
-      <Container className="relative z-10">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <section id="about" className="relative scroll-mt-20 bg-white py-24 sm:py-32" aria-labelledby="about-heading">
+      <Container>
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Copy */}
-          <Reveal delay={0}>
-            <div className="text-center lg:text-right">
-              <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-raspberry-50 px-3.5 py-1 text-xs font-bold tracking-wide text-raspberry-700 ring-1 ring-raspberry-200 lg:ml-auto">
-                <span className="h-1.5 w-1.5 rounded-full bg-raspberry-500" aria-hidden />
-                من نحن
-              </p>
-              <h2
-                id="about-heading"
-                className="font-display relative inline-block bg-gradient-to-l from-raspberry-600 to-amber-500 bg-clip-text pb-2 text-3xl font-bold text-transparent sm:text-4xl"
-              >
-                {content.title}
-                <span
-                  aria-hidden
-                  className="absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-gradient-to-l from-raspberry-400 to-amber-300 lg:left-auto lg:right-0 lg:translate-x-0"
-                />
-              </h2>
+          <div className="text-center lg:col-span-5 lg:text-right">
+            <SectionHeader id="about-heading" eyebrow="من نحن" title={content.title} align="start" />
+            <Reveal delay={120}>
               {content.paragraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className={idx === 0 ? 'mt-5 text-lg leading-loose text-ink-600' : 'mt-4 text-lg leading-loose text-ink-600'}
-                >
+                <p key={idx} className="mt-6 text-[1.0625rem] leading-[2] text-ink-400 sm:text-lg">
                   {paragraph}
                 </p>
               ))}
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
-          {/* Features */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {visibleFeatures.map((feature, idx) => {
-              const Icon = iconMap[feature.icon] ?? BookOpen
-              return (
-                <Reveal key={feature.id} delay={idx * 80} className="h-full">
-                  <Card className="group flex h-full items-start gap-4" hover>
-                    <GlassIcon variant={glassVariant[feature.icon] ?? 'teal'} size="md">
-                      <Icon size={22} aria-hidden />
-                    </GlassIcon>
-                    <span>
-                      <span className="block font-display text-base font-semibold text-ink-800">
-                        {feature.title}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-ink-600">
-                        {feature.description}
-                      </span>
-                    </span>
-                  </Card>
-                </Reveal>
-              )
-            })}
+          {/* Features — hairline grid instead of floating cards */}
+          <div className="lg:col-span-7">
+            <Reveal delay={80}>
+              <ul className="grid overflow-hidden rounded-[1.75rem] bg-ink-100/70 ring-1 ring-ink-100 sm:grid-cols-2 [&>li]:bg-white gap-px">
+                {visibleFeatures.map((feature, idx) => {
+                  const Icon = iconMap[feature.icon] ?? BookOpen
+                  // an odd last item spans both columns so the grid never shows an empty cell
+                  const spanLast = visibleFeatures.length % 2 === 1 && idx === visibleFeatures.length - 1
+                  return (
+                    <li
+                      key={feature.id}
+                      className={`group p-7 transition-colors duration-500 hover:bg-cream-50 sm:p-8 ${spanLast ? 'sm:col-span-2' : ''}`}
+                    >
+                      <GlassIcon variant={iconTone[feature.icon] ?? 'teal'} size="md">
+                        <Icon size={21} strokeWidth={1.75} aria-hidden />
+                      </GlassIcon>
+                      <h3 className="mt-6 font-display text-lg font-semibold text-ink-800">{feature.title}</h3>
+                      <p className="mt-2 text-[0.95rem] leading-[1.85] text-ink-400">{feature.description}</p>
+                    </li>
+                  )
+                })}
+              </ul>
+            </Reveal>
           </div>
         </div>
 
         {/* Vision & Mission */}
         {(content.vision || content.mission) && (
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {[
-              { key: 'vision', label: 'الرؤية', text: content.vision, Icon: Eye, variant: 'raspberry' as const, accent: 'border-t-raspberry-400' },
-              { key: 'mission', label: 'رسالتنا', text: content.mission, Icon: Target, variant: 'teal' as const, accent: 'border-t-teal-400' },
-            ]
-              .filter((item) => item.text)
-              .map(({ key, label, text, Icon, variant, accent }, idx) => (
-                <Reveal key={key} delay={idx * 100} className="h-full">
-                  <Card className={`h-full border-t-4 text-right ${accent}`} hover>
+          <div className="mt-20 grid gap-5 md:grid-cols-2 lg:mt-24">
+            {content.vision && (
+              <Reveal className="h-full">
+                <article className="relative h-full overflow-hidden rounded-[1.75rem] bg-teal-900 p-8 text-white sm:p-11">
+                  <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />
+                  <div aria-hidden className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl" />
+                  <div className="relative">
                     <div className="flex items-center gap-3">
-                      <GlassIcon variant={variant} size="md">
-                        <Icon size={22} aria-hidden />
-                      </GlassIcon>
-                      <h3 className="font-display text-xl font-bold text-ink-800">{label}</h3>
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-amber-300 ring-1 ring-inset ring-white/15">
+                        <Eye size={20} aria-hidden />
+                      </span>
+                      <h3 className="font-display text-lg font-semibold text-amber-200">الرؤية</h3>
                     </div>
-                    <p className="mt-4 text-base leading-loose text-ink-600">{text}</p>
-                  </Card>
-                </Reveal>
-              ))}
+                    <p className="mt-8 font-display text-[1.45rem] font-medium leading-[1.75] text-white sm:text-[1.7rem]">{content.vision}</p>
+                  </div>
+                </article>
+              </Reveal>
+            )}
+            {content.mission && (
+              <Reveal delay={100} className="h-full">
+                <article className="relative h-full overflow-hidden rounded-[1.75rem] bg-cream-100 p-8 ring-1 ring-inset ring-cream-300 sm:p-11">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-raspberry-600 ring-1 ring-inset ring-cream-300">
+                      <Target size={20} aria-hidden />
+                    </span>
+                    <h3 className="font-display text-lg font-semibold text-raspberry-700">رسالتنا</h3>
+                  </div>
+                  <p className="mt-8 text-[1.0625rem] leading-[2.05] text-ink-600 sm:text-lg">{content.mission}</p>
+                </article>
+              </Reveal>
+            )}
           </div>
         )}
       </Container>

@@ -60,33 +60,33 @@ const REQUIREMENTS = [
 
 export default function RegistrationRequirements() {
   return (
-    <div id="requirements" className="mx-auto mt-10 max-w-3xl scroll-mt-24" aria-labelledby="requirements-heading">
-      <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">
-        <h3 id="requirements-heading" className="font-display text-xl font-bold text-ink-800 sm:text-2xl">
+    <div id="requirements" className="mx-auto mt-14 max-w-4xl scroll-mt-28 lg:mt-16" aria-labelledby="requirements-heading">
+      <div className="rounded-[2rem] bg-white p-6 ring-1 ring-inset ring-ink-100 sm:p-10">
+        <h3 id="requirements-heading" className="font-display text-[1.4rem] font-semibold text-ink-800 sm:text-[1.65rem]">
           شروط ومتطلبات التسجيل
         </h3>
-        <p className="mt-2 text-base leading-loose text-ink-600">
+        <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.95] text-ink-400">
           حرصاً على تنظيم عملية القبول وتقديم أفضل رعاية لأطفالكم، نأمل من أولياء الأمور الكرام استيفاء المتطلبات التالية قبل تقديم طلب التسجيل.
         </p>
 
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2">
           {REQUIREMENTS.map((req, i) => {
             const Icon = req.icon
             return (
-              <li key={req.title} className="min-w-0 rounded-2xl border border-ink-100 bg-cream-50 p-5">
+              <li key={req.title} className="min-w-0 rounded-[1.25rem] bg-cream-50 p-5 ring-1 ring-inset ring-cream-300/70 transition-colors duration-500 hover:bg-cream-100 sm:p-6">
                 <div className="flex items-center gap-3">
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${req.tone}`}>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 ring-inset ${req.tone}`}>
                     <Icon size={18} aria-hidden />
                   </span>
-                  <h4 className="font-display text-base font-bold text-ink-800">
-                    <span className="text-ink-400">{i + 1}. </span>
+                  <h4 className="font-display text-base font-semibold text-ink-800">
+                    <span className="text-amber-600">{i + 1}. </span>
                     {req.title}
                   </h4>
                 </div>
                 <ul className="mt-4 space-y-2.5">
                   {req.items.map((item) => (
-                    <li key={item} className="flex gap-2 text-sm leading-relaxed text-ink-600">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-raspberry-400" aria-hidden />
+                    <li key={item} className="flex gap-2.5 text-sm leading-[1.85] text-ink-500">
+                      <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-raspberry-400" aria-hidden />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -96,7 +96,7 @@ export default function RegistrationRequirements() {
           })}
         </ol>
 
-        <div className="mt-6 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-800">
+        <div className="mt-5 flex gap-3 rounded-[1.25rem] bg-amber-50 p-5 text-sm leading-[1.85] text-amber-800 ring-1 ring-inset ring-amber-200/70">
           <Info size={18} className="mt-0.5 shrink-0" aria-hidden />
           <div>
             <p className="font-bold">ملاحظات مهمة</p>

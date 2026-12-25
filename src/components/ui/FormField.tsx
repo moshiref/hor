@@ -19,12 +19,12 @@ export function FieldWrapper({
 }: FieldProps & { children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-bold text-ink-700">
+      <label htmlFor={id} className="text-sm font-semibold text-ink-700">
         {label}
         {required && <span className="ms-1 text-raspberry-500">*</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-ink-400">{hint}</p>}
+      {hint && !error && <p className="text-xs text-ink-300">{hint}</p>}
       {error && (
         <p id={`${id}-error`} className="text-xs font-medium text-raspberry-600" role="alert">
           {error}
@@ -46,8 +46,8 @@ export function Input({
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       className={cn(
-        'w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink-800 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-raspberry-200',
-        error ? 'border-raspberry-400 focus:border-raspberry-500' : 'border-ink-100 focus:border-raspberry-300',
+        'h-12 w-full rounded-xl border bg-white px-4 text-[0.95rem] text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-300 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
+        error ? 'border-raspberry-400 bg-raspberry-50/30 focus:border-raspberry-500' : 'border-ink-200/80 focus:border-raspberry-400',
         className,
       )}
       {...props}
@@ -67,8 +67,8 @@ export function Textarea({
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       className={cn(
-        'min-h-[96px] w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink-800 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-raspberry-200',
-        error ? 'border-raspberry-400 focus:border-raspberry-500' : 'border-ink-100 focus:border-raspberry-300',
+        'min-h-[104px] w-full rounded-xl border bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-300 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
+        error ? 'border-raspberry-400 bg-raspberry-50/30 focus:border-raspberry-500' : 'border-ink-200/80 focus:border-raspberry-400',
         className,
       )}
       {...props}
@@ -89,8 +89,8 @@ export function Select({
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       className={cn(
-        'w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink-800 focus:outline-none focus:ring-2 focus:ring-raspberry-200',
-        error ? 'border-raspberry-400 focus:border-raspberry-500' : 'border-ink-100 focus:border-raspberry-300',
+        'h-12 w-full cursor-pointer rounded-xl border bg-white px-4 text-[0.95rem] text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
+        error ? 'border-raspberry-400 bg-raspberry-50/30 focus:border-raspberry-500' : 'border-ink-200/80 focus:border-raspberry-400',
         className,
       )}
       {...props}
@@ -119,7 +119,7 @@ export function RadioGroup({
 }) {
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="text-sm font-bold text-ink-700">
+      <legend className="text-sm font-semibold text-ink-700">
         {legend}
         {required && <span className="ms-1 text-raspberry-500">*</span>}
       </legend>
@@ -128,10 +128,10 @@ export function RadioGroup({
           <label
             key={opt.value}
             className={cn(
-              'flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
+              'flex h-11 cursor-pointer items-center gap-2.5 rounded-full border px-5 text-sm font-medium transition-[border-color,background-color,color,box-shadow] duration-200 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-raspberry-100',
               value === opt.value
-                ? 'border-raspberry-500 bg-raspberry-50 text-raspberry-700'
-                : 'border-ink-100 bg-white text-ink-700 hover:border-ink-200',
+                ? 'border-raspberry-500 bg-raspberry-50 text-raspberry-700 shadow-[0_0_0_1px_var(--color-raspberry-500)_inset]'
+                : 'border-ink-200/80 bg-white text-ink-600 hover:border-ink-300 hover:text-ink-800',
             )}
           >
             <input
@@ -143,7 +143,7 @@ export function RadioGroup({
               className="sr-only"
               aria-invalid={!!error}
             />
-            <span className={cn('h-3 w-3 rounded-full border', value === opt.value ? 'bg-raspberry-500 border-raspberry-500' : 'border-ink-300')} />
+            <span className={cn('h-4 w-4 rounded-full border-2 transition-all duration-200', value === opt.value ? 'border-raspberry-500 bg-white shadow-[inset_0_0_0_3px_var(--color-raspberry-500)]' : 'border-ink-300 bg-white')} aria-hidden />
             {opt.label}
           </label>
         ))}
@@ -179,7 +179,7 @@ export function CheckboxGroup({
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="text-sm font-bold text-ink-700">
+      <legend className="text-sm font-semibold text-ink-700">
         {legend}
         {required && <span className="ms-1 text-raspberry-500">*</span>}
       </legend>
@@ -190,14 +190,14 @@ export function CheckboxGroup({
             <label
               key={opt.value}
               className={cn(
-                'flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                checked ? 'border-raspberry-500 bg-raspberry-50 text-ink-800' : 'border-ink-100 bg-white text-ink-700 hover:border-ink-200',
+                'flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed transition-[border-color,background-color] duration-200 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-raspberry-100',
+                checked ? 'border-raspberry-400 bg-raspberry-50/70 text-ink-800' : 'border-ink-200/80 bg-white text-ink-600 hover:border-ink-300',
               )}
             >
               <input type="checkbox" checked={checked} onChange={() => toggle(opt.value)} className="sr-only" />
               <span
                 className={cn(
-                  'flex h-5 w-5 shrink-0 items-center justify-center rounded border text-white',
+                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-white transition-colors duration-200',
                   checked ? 'bg-raspberry-500 border-raspberry-500' : 'border-ink-300 bg-white',
                 )}
                 aria-hidden

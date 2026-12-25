@@ -1,8 +1,7 @@
-import { Navigation } from 'lucide-react'
+import { MapPin, Navigation } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Reveal } from '@/components/effects/Reveal'
-import { Spotlight } from '@/components/effects/Spotlight'
-import { useMouseParallax } from '@/hooks/useMouseParallax'
 import { getSiteConfig } from '@/lib/siteStore'
 import { siteContentService } from '@/services/site.service'
 
@@ -15,60 +14,43 @@ export default function Location() {
 
   const embedSrc = `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`
 
-  const parallaxRef = useMouseParallax(10)
   return (
-    <section
-      id="location"
-      ref={parallaxRef as unknown as React.RefObject<HTMLDivElement>}
-      className="group/location relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-28"
-      aria-labelledby="location-heading"
-    >
-      <Spotlight />
+    <section id="location" className="relative scroll-mt-20 bg-white py-24 sm:py-32" aria-labelledby="location-heading">
       <Container>
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-bold tracking-wide text-teal-700 ring-1 ring-teal-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
-              موقعنا
-            </p>
-            <h2 id="location-heading" className="font-display bg-gradient-to-l from-teal-600 to-ink-700 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-              {locSection.title}
-            </h2>
-            <div aria-hidden className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-l from-teal-400 to-ink-400" />
-            <p className="mt-3 text-sm text-ink-400">{locSection.helperText}</p>
-          </div>
-        </Reveal>
+        <SectionHeader id="location-heading" eyebrow="موقعنا" title={locSection.title} description={locSection.helperText} />
 
         <Reveal delay={100}>
-          <div className="card-luxury mt-10 overflow-hidden rounded-2xl border border-ink-100 bg-ink-50 shadow-card">
-            <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]">
+          <div className="relative mt-14 rounded-[2rem] bg-cream-100 p-2 ring-1 ring-inset ring-cream-300 sm:p-3 lg:mt-16">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-ink-50 sm:aspect-[16/9]">
               <iframe
                 title="خريطة موقع مركز حور العين"
                 src={embedSrc}
-                className="absolute inset-0 h-full w-full border-0"
+                className="absolute inset-0 h-full w-full border-0 grayscale-[35%] transition-[filter] duration-700 hover:grayscale-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
             </div>
+
+            {/* Directions card — floats over the map on larger screens */}
+            <div className="mt-2 flex items-center gap-3 rounded-[1.5rem] bg-white p-3 sm:absolute sm:bottom-8 sm:right-8 sm:mt-0 sm:rounded-full sm:p-2 sm:ps-2 sm:shadow-[0_24px_48px_-24px_rgba(27,33,53,0.45)]">
+              <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-raspberry-50 text-raspberry-600 ring-1 ring-inset ring-raspberry-100">
+                <MapPin size={20} aria-hidden />
+              </span>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/btn inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink-800 px-6 text-[0.95rem] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-900 hover:shadow-lg sm:flex-none"
+              >
+                <Navigation size={17} aria-hidden className="transition-transform duration-300 group-hover/btn:rotate-12" />
+                {locSection.buttonLabel}
+              </a>
+            </div>
           </div>
         </Reveal>
 
-        <Reveal delay={180}>
-          <div className="mt-6 flex justify-center">
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-ink-800 px-8 py-3.5 text-base font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-ink-900 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800"
-            >
-              <Navigation size={18} aria-hidden />
-              {locSection.buttonLabel}
-            </a>
-          </div>
-        </Reveal>
-
-        <p className="mt-4 text-center text-xs text-ink-400">
+        <p className="mt-5 text-center text-xs text-ink-300">
           يمكن تحديث رابط الخريطة الدقيق لاحقًا من لوحة التحكم دون تعديل الكود.
         </p>
       </Container>

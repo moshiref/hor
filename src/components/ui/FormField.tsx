@@ -24,7 +24,7 @@ export function FieldWrapper({
         {required && <span className="ms-1 text-raspberry-500">*</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-ink-300">{hint}</p>}
+      {hint && !error && <p className="text-xs text-ink-400">{hint}</p>}
       {error && (
         <p id={`${id}-error`} className="text-xs font-medium text-raspberry-600" role="alert">
           {error}
@@ -46,7 +46,7 @@ export function Input({
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       className={cn(
-        'h-12 w-full rounded-xl border bg-white px-4 text-[0.95rem] text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-300 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
+        'h-12 w-full rounded-xl border bg-white px-4 text-[0.95rem] text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-400/80 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
         error ? 'border-raspberry-400 bg-raspberry-50/30 focus:border-raspberry-500' : 'border-ink-200/80 focus:border-raspberry-400',
         className,
       )}
@@ -67,7 +67,7 @@ export function Textarea({
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       className={cn(
-        'min-h-[104px] w-full rounded-xl border bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-300 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
+        'min-h-[104px] w-full rounded-xl border bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-ink-800 shadow-[0_1px_2px_rgba(27,33,53,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-400/80 hover:border-ink-300 focus:outline-none focus:ring-4 focus:ring-raspberry-100',
         error ? 'border-raspberry-400 bg-raspberry-50/30 focus:border-raspberry-500' : 'border-ink-200/80 focus:border-raspberry-400',
         className,
       )}

@@ -73,13 +73,13 @@ export default function RegistrationRequirements() {
           {REQUIREMENTS.map((req, i) => {
             const Icon = req.icon
             return (
-              <li key={req.title} className="min-w-0 rounded-[1.25rem] bg-cream-50 p-5 ring-1 ring-inset ring-cream-300/70 transition-colors duration-500 hover:bg-cream-100 sm:p-6">
+              <li key={req.title} data-tilt="5" className="tilt-glare tilt-glare-soft relative min-w-0 rounded-[1.25rem] bg-cream-50 p-5 ring-1 ring-inset ring-cream-300/70 transition-colors duration-500 hover:bg-cream-100 sm:p-6">
                 <div className="flex items-center gap-3">
                   <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 ring-inset ${req.tone}`}>
                     <Icon size={18} aria-hidden />
                   </span>
                   <h4 className="font-display text-base font-semibold text-ink-800">
-                    <span className="text-amber-600">{i + 1}. </span>
+                    <span className="text-amber-700">{i + 1}. </span>
                     {req.title}
                   </h4>
                 </div>

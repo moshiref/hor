@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ArrowLeft, BookOpen, Heart, ShieldCheck, Sparkles, Star, UserRound } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { ButtonLink } from '@/components/ui/Button'
@@ -6,6 +6,9 @@ import { siteContentService } from '@/services/site.service'
 import { getSiteConfig } from '@/lib/siteStore'
 import { useImageUrl } from '@/hooks/useImageUrl'
 import { cn } from '@/lib/utils'
+
+// three.js lives in its own chunk, fetched after first paint
+const Hero3D = lazy(() => import('@/components/effects/Hero3D'))
 
 type Highlight = {
   icon: typeof Heart
@@ -19,6 +22,14 @@ const HIGHLIGHTS: Highlight[] = [
   { icon: BookOpen, text: 'قرآن وحروف بفرح', tone: 'teal' },
   { icon: Star, text: 'ننمّي الثقة والإبداع', tone: 'amber' },
   { icon: ShieldCheck, text: 'رعاية بكل حب', tone: 'raspberry' },
+]
+
+// Where each promise floats around the arch: position, depth (px) and float rhythm.
+const ORBIT: { pos: string; z: number; shift: number; delay: number; dur: number }[] = [
+  { pos: '-right-3 top-[7%] sm:-right-14', z: 120, shift: 12, delay: 1150, dur: 7 },
+  { pos: '-left-3 top-[40%] sm:-left-20', z: 160, shift: 18, delay: 1300, dur: 8.5 },
+  { pos: '-right-3 top-[58%] sm:-right-16', z: 100, shift: 10, delay: 1450, dur: 7.8 },
+  { pos: '-left-2 bottom-[6%] sm:-left-12', z: 140, shift: 15, delay: 1600, dur: 9 },
 ]
 
 const toneClasses: Record<Highlight['tone'], string> = {
@@ -38,6 +49,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      data-depth-scene
       className="relative overflow-hidden bg-cream-100 pb-20 pt-28 sm:pb-24 sm:pt-32 lg:pb-28 lg:pt-36"
       aria-labelledby="hero-heading"
     >
@@ -48,7 +60,12 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-ink-100 to-transparent" />
       </div>
 
-      <Container className="relative">
+      {/* Real-time 3D layer — behind the content */}
+      <Suspense fallback={null}>
+        <Hero3D className="absolute inset-0 z-0" />
+      </Suspense>
+
+      <Container className="relative z-10">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-20">
           {/* ===== Copy ===== */}
           <div className="text-center lg:text-right">
@@ -65,21 +82,10 @@ export default function Hero() {
 
             <h1
               id="hero-heading"
-              className="enter mt-7 font-display text-[2.75rem] font-bold leading-[1.15] text-ink-800 sm:text-[3.75rem] lg:text-[4.1rem] xl:text-[4.5rem]"
+              className="enter mt-7 font-display text-[2.75rem] font-bold leading-[1.15] text-teal-600 sm:text-[3.75rem] lg:text-[4.1rem] xl:text-[4.5rem]"
               style={{ '--d': '180ms' } as React.CSSProperties}
             >
-              <span className="relative inline-block">
-                {content.title}
-                <svg
-                  aria-hidden
-                  viewBox="0 0 300 14"
-                  preserveAspectRatio="none"
-                  className="draw-line absolute -bottom-2 left-1/2 h-3 w-[62%] -translate-x-1/2 text-amber-400 sm:-bottom-3 sm:h-3.5 lg:left-auto lg:right-0 lg:translate-x-0"
-                  style={{ '--d': '900ms' } as React.CSSProperties}
-                >
-                  <path d="M3 9 C 70 2, 150 2, 297 7" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" pathLength={1} />
-                </svg>
-              </span>
+              {content.title}
             </h1>
 
             <p
@@ -93,99 +99,125 @@ export default function Hero() {
               className="enter mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
               style={{ '--d': '380ms' } as React.CSSProperties}
             >
-              <ButtonLink href={content.primaryCta.href} variant="primary" size="lg" className="sm:w-auto">
+              <ButtonLink href={content.primaryCta.href} variant="primary" size="lg" className="sm:w-auto" data-magnetic>
                 {content.primaryCta.label}
                 <ArrowLeft size={18} aria-hidden className="transition-transform duration-300 group-hover/btn:-translate-x-1" />
               </ButtonLink>
-              <ButtonLink href={content.secondaryCta.href} variant="secondary" size="lg" className="sm:w-auto">
+              <ButtonLink href={content.secondaryCta.href} variant="secondary" size="lg" className="sm:w-auto" data-magnetic>
                 {content.secondaryCta.label}
               </ButtonLink>
             </div>
 
-            {/* Trust row */}
-            <ul
-              className="enter mt-12 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-ink-100 pt-8 text-right sm:grid-cols-4 sm:gap-x-3"
-              style={{ '--d': '500ms' } as React.CSSProperties}
-            >
-              {HIGHLIGHTS.map(({ icon: Icon, text, tone }) => (
-                <li key={text} className="flex items-center gap-2.5 sm:flex-col sm:items-center sm:text-center lg:flex-row lg:items-center lg:text-right">
-                  <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1 ring-inset', toneClasses[tone])}>
-                    <Icon size={16} aria-hidden />
-                  </span>
-                  <span className="text-[0.8125rem] font-medium leading-snug text-ink-600">{text}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* ===== Visual — arch frame ===== */}
-          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px]">
-            {/* offset outline arch — art-direction depth */}
-            <div
-              aria-hidden
-              className="arch enter-fade absolute inset-0 translate-x-4 translate-y-4 border-[1.5px] border-amber-300/70 sm:translate-x-6 sm:translate-y-6"
-              style={{ '--d': '700ms' } as React.CSSProperties}
-            />
+          {/* ===== Visual — arch frame on a 3D rig that turns with the pointer ===== */}
+          <div className="depth-stage relative mx-auto w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px]">
+            <div className="depth-rig relative">
+              {/* offset outline arch — sits behind the photo */}
+              <div
+                aria-hidden
+                className="depth-layer absolute inset-0"
+                style={{ '--z': '-70px', '--shift': '-10px' } as React.CSSProperties}
+              >
+                <div
+                  className="arch enter-fade absolute inset-0 translate-x-4 translate-y-4 border-[1.5px] border-amber-300/70 sm:translate-x-6 sm:translate-y-6"
+                  style={{ '--d': '700ms' } as React.CSSProperties}
+                />
+              </div>
 
-            <div
-              className="arch arch-reveal relative aspect-[4/5] overflow-hidden bg-cream-200 shadow-[0_40px_80px_-40px_rgba(27,33,53,0.45)]"
-              style={{ '--d': '150ms' } as React.CSSProperties}
-            >
-              {showPhoto ? (
-                <>
-                  <img
-                    src={heroImage}
-                    alt={content.image.alt}
-                    className="img-settle absolute inset-0 h-full w-full object-cover"
-                    width={920}
-                    height={1150}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    onError={() => setImageFailed(true)}
-                  />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-900/25 via-transparent to-transparent" />
-                </>
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-white to-cream-200">
-                  <img
-                    src={logoUrl}
-                    alt={`شعار ${siteConfig.name}`}
-                    className="h-auto w-[62%] object-contain"
-                    width={280}
-                    height={280}
-                    loading="eager"
-                  />
+              {/* photo */}
+              <div className="depth-layer relative" style={{ '--z': '0px' } as React.CSSProperties}>
+                <div
+                  className="arch arch-reveal relative aspect-[4/5] overflow-hidden bg-cream-200 shadow-[0_40px_80px_-40px_rgba(27,33,53,0.45)]"
+                  style={{ '--d': '150ms' } as React.CSSProperties}
+                >
+                  {showPhoto ? (
+                    <>
+                      <img
+                        src={heroImage}
+                        alt={content.image.alt}
+                        className="img-settle absolute inset-0 h-full w-full object-cover"
+                        width={920}
+                        height={1150}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        onError={() => setImageFailed(true)}
+                      />
+                      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-900/25 via-transparent to-transparent" />
+                    </>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-white to-cream-200">
+                      <img
+                        src={logoUrl}
+                        alt={`شعار ${siteConfig.name}`}
+                        className="h-auto w-[62%] object-contain"
+                        width={280}
+                        height={280}
+                        loading="eager"
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Logo medallion — floats in front */}
+              {showPhoto && (
+                <div
+                  className="depth-layer absolute -bottom-7 -right-3 sm:-right-7"
+                  style={{ '--z': '90px', '--shift': '8px' } as React.CSSProperties}
+                >
+                  <div className="enter" style={{ '--d': '900ms' } as React.CSSProperties}>
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white p-4 shadow-[0_20px_40px_-18px_rgba(27,33,53,0.35)] ring-[6px] ring-cream-100 sm:h-28 sm:w-28">
+                      <img src={logoUrl} alt={`شعار ${siteConfig.name}`} className="h-full w-full object-contain" width={96} height={96} />
+                    </div>
+                  </div>
                 </div>
               )}
+
+              {/* Badge caption — furthest forward */}
+              {content.badge && (
+                <div
+                  className="depth-layer absolute -left-2 top-[14%] sm:-left-10"
+                  style={{ '--z': '130px', '--shift': '14px' } as React.CSSProperties}
+                >
+                  <div className="enter" style={{ '--d': '1050ms' } as React.CSSProperties}>
+                    <div className="float-3d flex items-center gap-2 rounded-2xl bg-white/95 py-2 pe-3 ps-2 text-[0.75rem] font-semibold whitespace-nowrap text-ink-700 sm:gap-2.5 sm:px-4 sm:py-3 sm:text-[0.8125rem] shadow-[0_18px_36px_-18px_rgba(27,33,53,0.35)] ring-1 ring-ink-100/70">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-50 text-amber-600 sm:h-8 sm:w-8">
+                        <Sparkles size={15} aria-hidden />
+                      </span>
+                      {content.badge.text}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* The four promises — floating around the photo, each at its own depth */}
+              <ul aria-label="مزايا المركز" className="contents">
+                {HIGHLIGHTS.map(({ icon: Icon, text, tone }, i) => {
+                  const o = ORBIT[i]
+                  return (
+                    <li
+                      key={text}
+                      className={cn('depth-layer absolute z-10', o.pos)}
+                      style={{ '--z': `${o.z}px`, '--shift': `${o.shift}px` } as React.CSSProperties}
+                    >
+                      <div className="enter" style={{ '--d': `${o.delay}ms` } as React.CSSProperties}>
+                        <div
+                          className="float-3d flex items-center gap-2 rounded-2xl bg-white/95 py-2 pe-3 ps-2 text-[0.75rem] font-semibold whitespace-nowrap text-ink-700 shadow-[0_18px_36px_-18px_rgba(27,33,53,0.4)] ring-1 ring-ink-100/70 sm:gap-2.5 sm:py-2.5 sm:pe-4 sm:text-[0.8125rem]"
+                          style={{ animationDuration: `${o.dur}s`, animationDelay: `${-i * 1.7}s` }}
+                        >
+                          <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 ring-inset sm:h-8 sm:w-8', toneClasses[tone])}>
+                            <Icon size={14} aria-hidden />
+                          </span>
+                          {text}
+                        </div>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
-
-            {/* Logo medallion */}
-            {showPhoto && (
-              <div
-                className="enter absolute -bottom-7 -right-3 sm:-right-7"
-                style={{ '--d': '900ms' } as React.CSSProperties}
-              >
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white p-4 shadow-[0_20px_40px_-18px_rgba(27,33,53,0.35)] ring-[6px] ring-cream-100 sm:h-28 sm:w-28">
-                  <img src={logoUrl} alt={`شعار ${siteConfig.name}`} className="h-full w-full object-contain" width={96} height={96} />
-                </div>
-              </div>
-            )}
-
-            {/* Badge caption */}
-            {content.badge && (
-              <div
-                className="enter absolute -left-2 top-[14%] sm:-left-10"
-                style={{ '--d': '1050ms' } as React.CSSProperties}
-              >
-                <div className="float-soft flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-3 text-[0.8125rem] font-semibold text-ink-700 shadow-[0_18px_36px_-18px_rgba(27,33,53,0.35)] ring-1 ring-ink-100/70 backdrop-blur">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-50 text-amber-600">
-                    <Sparkles size={15} aria-hidden />
-                  </span>
-                  {content.badge.text}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </Container>

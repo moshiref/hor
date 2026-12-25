@@ -402,8 +402,9 @@ export default function StudentRegistration() {
                 const Icon = acc.icon
                 const isCopied = copiedIban === acc.iban
                 return (
-                  <div key={acc.iban} className="relative overflow-hidden rounded-2xl bg-teal-900 p-5 text-white sm:p-6">
+                  <div key={acc.iban} data-tilt="9" data-spotlight className="tilt-glare relative overflow-hidden rounded-2xl bg-teal-900 p-5 text-white sm:p-6">
                     <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />
+                    <div aria-hidden className="spotlight-layer" />
                     <div className="relative">
                     <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
                       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-amber-300 ring-1 ring-inset ring-white/15">
@@ -479,7 +480,7 @@ export default function StudentRegistration() {
             </div>
           )}
 
-          <button type="submit" disabled={isSubmitting} className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-8 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_28px_-14px_rgba(180,39,96,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-raspberry-500">
+          <button type="submit" disabled={isSubmitting} className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-8 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_28px_-14px_rgba(200,21,110,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-raspberry-500">
             {isSubmitting ? (
               <>
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden />

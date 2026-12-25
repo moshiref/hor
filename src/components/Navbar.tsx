@@ -132,7 +132,7 @@ export default function Navbar() {
               <a
                 href={STAFF_HREF}
                 onClick={(e) => handleNavClick(e, STAFF_HREF)}
-                className="inline-flex h-10 shrink-0 items-center gap-2.5 rounded-full bg-ink-800 px-5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-500 hover:shadow-[0_12px_24px_-12px_rgba(180,39,96,0.6)]"
+                className="inline-flex h-10 shrink-0 items-center gap-2.5 rounded-full bg-ink-800 px-5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-500 hover:shadow-[0_12px_24px_-12px_rgba(200,21,110,0.6)]"
               >
                 <LiveDot />
                 {STAFF_LABEL}

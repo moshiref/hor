@@ -39,7 +39,7 @@ function ProgramCard({ program, index }: { program: ProgramItem; index: number }
   const Icon = iconMap[program.icon] ?? BookOpen
   return (
     <Reveal delay={(index % 3) * 90} className="h-full">
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-7 ring-1 ring-ink-100/80 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lift sm:p-8">
+      <article data-tilt className="tilt-glare tilt-glare-soft group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-7 ring-1 ring-ink-100/80 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lift sm:p-8">
         {imageUrl ? (
           <div className="-mx-7 -mt-7 mb-7 aspect-[16/10] overflow-hidden bg-cream-100 sm:-mx-8 sm:-mt-8">
             <img

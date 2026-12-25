@@ -17,7 +17,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-raspberry-500 text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_10px_24px_-10px_rgba(180,39,96,0.55)] hover:bg-raspberry-600 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_16px_32px_-12px_rgba(180,39,96,0.6)] focus-visible:outline-raspberry-500',
+    'bg-raspberry-500 text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_10px_24px_-10px_rgba(200,21,110,0.55)] hover:bg-raspberry-600 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_16px_32px_-12px_rgba(200,21,110,0.6)] focus-visible:outline-raspberry-500',
   secondary:
     'bg-white/70 text-ink-800 ring-1 ring-inset ring-ink-200 backdrop-blur hover:bg-white hover:ring-ink-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-ink-700',
   ghost: 'text-ink-600 hover:bg-ink-50 hover:text-raspberry-600 focus-visible:outline-raspberry-500',

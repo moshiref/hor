@@ -11,11 +11,12 @@ export default function Footer() {
   const visibleLinks = footer.links.filter((l) => l.isVisible !== false).sort((a, b) => a.order - b.order)
 
   return (
-    <footer className="relative overflow-hidden bg-teal-950 text-white" aria-labelledby="footer-heading">
+    <footer data-spotlight className="relative overflow-hidden bg-teal-950 text-white" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         تذييل الموقع
       </h2>
       <div aria-hidden className="pattern-khatim pointer-events-none absolute inset-0 opacity-[0.025]" />
+      <div aria-hidden className="spotlight-layer" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-amber-300/40 to-transparent" />
 
       <Container className="relative">

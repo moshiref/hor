@@ -34,12 +34,15 @@ export default function Schedule() {
             return (
               <Reveal key={period.id} delay={i * 100} className="h-full">
                 <article
+                  data-tilt="7"
+                  data-spotlight={dark || undefined}
                   className={cn(
-                    'group relative h-full overflow-hidden rounded-[1.75rem] p-8 sm:p-10',
-                    dark ? 'bg-teal-900 text-white' : 'bg-white ring-1 ring-inset ring-cream-300',
+                    'tilt-glare group relative h-full overflow-hidden rounded-[1.75rem] p-8 sm:p-10',
+                    dark ? 'bg-teal-900 text-white' : 'tilt-glare-soft bg-white ring-1 ring-inset ring-cream-300',
                   )}
                 >
                   {dark && <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />}
+                  {dark && <div aria-hidden className="spotlight-layer" />}
                   <div
                     aria-hidden
                     className={cn(
@@ -79,7 +82,7 @@ export default function Schedule() {
         <div className="mx-auto mt-5 grid max-w-5xl gap-5 md:grid-cols-2">
           {extras.map(({ item, Icon, tone }, i) => (
             <Reveal key={item.id ?? i} delay={180 + i * 80}>
-              <div className="group flex items-start gap-5 rounded-[1.5rem] bg-white/60 p-6 ring-1 ring-inset ring-cream-300 transition-colors duration-500 hover:bg-white sm:p-7">
+              <div data-tilt="5" className="tilt-glare tilt-glare-soft group relative flex items-start gap-5 rounded-[1.5rem] bg-white/60 p-6 ring-1 ring-inset ring-cream-300 transition-colors duration-500 hover:bg-white sm:p-7">
                 <GlassIcon variant={tone} size="md">
                   <Icon size={21} strokeWidth={1.75} aria-hidden />
                 </GlassIcon>

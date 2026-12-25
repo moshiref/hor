@@ -82,11 +82,12 @@ function ActivityCard({
       {hasMedia ? (
         <button
           type="button"
+          data-tilt="6"
           onClick={() => hasVideo && onOpen(item)}
           disabled={!hasVideo}
           aria-label={hasVideo ? `تشغيل فيديو: ${item.title}` : item.title}
           className={cn(
-            'group relative block h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-800 text-right shadow-[0_24px_48px_-28px_rgba(27,33,53,0.45)] ring-1 ring-ink-900/5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-1 enabled:hover:shadow-[0_32px_60px_-28px_rgba(27,33,53,0.55)] disabled:cursor-default',
+            'tilt-glare group relative block h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-800 text-right shadow-[0_24px_48px_-28px_rgba(27,33,53,0.45)] ring-1 ring-ink-900/5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-1 enabled:hover:shadow-[0_32px_60px_-28px_rgba(27,33,53,0.55)] disabled:cursor-default',
             featured ? 'aspect-[4/3] lg:aspect-auto lg:min-h-[520px]' : 'aspect-[4/3]',
           )}
         >

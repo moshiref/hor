@@ -251,7 +251,7 @@ export default function StaffRegistration() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-10 inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-8 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_28px_-14px_rgba(180,39,96,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-raspberry-500"
+            className="mt-10 inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-8 text-base font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_28px_-14px_rgba(200,21,110,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-600 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-raspberry-500"
           >
             {isSubmitting ? (
               <>

@@ -80,8 +80,9 @@ export default function About() {
           <div className="mt-20 grid gap-5 md:grid-cols-2 lg:mt-24">
             {content.vision && (
               <Reveal className="h-full">
-                <article className="relative h-full overflow-hidden rounded-[1.75rem] bg-teal-900 p-8 text-white sm:p-11">
+                <article data-tilt="5" data-spotlight className="tilt-glare relative h-full overflow-hidden rounded-[1.75rem] bg-teal-900 p-8 text-white sm:p-11">
                   <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />
+                  <div aria-hidden className="spotlight-layer" />
                   <div aria-hidden className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl" />
                   <div className="relative">
                     <div className="flex items-center gap-3">
@@ -97,7 +98,7 @@ export default function About() {
             )}
             {content.mission && (
               <Reveal delay={100} className="h-full">
-                <article className="relative h-full overflow-hidden rounded-[1.75rem] bg-cream-100 p-8 ring-1 ring-inset ring-cream-300 sm:p-11">
+                <article data-tilt="5" className="tilt-glare tilt-glare-soft relative h-full overflow-hidden rounded-[1.75rem] bg-cream-100 p-8 ring-1 ring-inset ring-cream-300 sm:p-11">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-raspberry-600 ring-1 ring-inset ring-cream-300">
                       <Target size={20} aria-hidden />

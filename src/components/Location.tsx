@@ -50,7 +50,7 @@ export default function Location() {
           </div>
         </Reveal>
 
-        <p className="mt-5 text-center text-xs text-ink-300">
+        <p className="mt-5 text-center text-xs text-ink-400">
           يمكن تحديث رابط الخريطة الدقيق لاحقًا من لوحة التحكم دون تعديل الكود.
         </p>
       </Container>

@@ -12,51 +12,51 @@
   --font-sans: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
 
   /* Ink — headings & body text */
-  --color-ink-50: #F4F5F8;
-  --color-ink-100: #E7E9EF;
-  --color-ink-200: #CDD1DC;
-  --color-ink-300: #9BA2B4;
-  --color-ink-400: #5F6880;
-  --color-ink-500: #4A5269;
-  --color-ink-600: #383F56;
-  --color-ink-700: #272E44;
-  --color-ink-800: #1B2135;
-  --color-ink-900: #111627;
+  --color-ink-50: #F4F6F9;
+  --color-ink-100: #E6EAF0;
+  --color-ink-200: #CBD2DE;
+  --color-ink-300: #98A3B7;
+  --color-ink-400: #5A667F;
+  --color-ink-500: #455069;
+  --color-ink-600: #333D56;
+  --color-ink-700: #232C44;
+  --color-ink-800: #172036;
+  --color-ink-900: #0E1526;
 
-  /* Raspberry — primary brand colour (logo's pink figure), deepened */
-  --color-raspberry-50: #FCF2F6;
-  --color-raspberry-100: #F8E2EB;
-  --color-raspberry-200: #F0C0D3;
-  --color-raspberry-300: #E290B2;
-  --color-raspberry-400: #CF5287;
-  --color-raspberry-500: #B42760;
-  --color-raspberry-600: #991D51;
-  --color-raspberry-700: #7C1743;
-  --color-raspberry-800: #5E1233;
+  /* Raspberry — primary brand colour: the logo's magenta girl (#D01070) */
+  --color-raspberry-50: #FEF2F8;
+  --color-raspberry-100: #FCE2EF;
+  --color-raspberry-200: #F8C0DC;
+  --color-raspberry-300: #F08BBE;
+  --color-raspberry-400: #E44D9A;
+  --color-raspberry-500: #C8156E;
+  --color-raspberry-600: #A8105C;
+  --color-raspberry-700: #860C49;
+  --color-raspberry-800: #610937;
 
-  /* Saffron — restrained warm accent (logo's pencil) */
-  --color-amber-50: #FCF7EC;
-  --color-amber-100: #F7EBD0;
-  --color-amber-200: #EFD8A3;
-  --color-amber-300: #E5C06F;
-  --color-amber-400: #DAAA49;
-  --color-amber-500: #C9932F;
-  --color-amber-600: #A87824;
-  --color-amber-700: #865E1C;
-  --color-amber-800: #664716;
+  /* Sunshine gold — accent: the logo's yellow pencil (#F8D050) */
+  --color-amber-50: #FEF9E8;
+  --color-amber-100: #FCF0C6;
+  --color-amber-200: #FAE294;
+  --color-amber-300: #F8D050;
+  --color-amber-400: #EDBD38;
+  --color-amber-500: #D9A423;
+  --color-amber-600: #B4851B;
+  --color-amber-700: #8C6616;
+  --color-amber-800: #664A11;
 
-  /* Petrol teal — secondary colour (logo's blue figure), calm & trustworthy */
-  --color-teal-50: #EEF6F7;
-  --color-teal-100: #D9EBEE;
-  --color-teal-200: #B0D5DC;
-  --color-teal-300: #79B4C0;
-  --color-teal-400: #418E9F;
-  --color-teal-500: #267181;
-  --color-teal-600: #1C5B68;
-  --color-teal-700: #164954;
-  --color-teal-800: #103842;
-  --color-teal-900: #0B2B33;
-  --color-teal-950: #071E24;
+  /* Logo blue — secondary colour & dark surfaces: the logo's blue boy (#0070A8 / #0098E0) */
+  --color-teal-50: #EEF7FC;
+  --color-teal-100: #D7ECF8;
+  --color-teal-200: #AAD6F0;
+  --color-teal-300: #6EBBE6;
+  --color-teal-400: #2A9ED9;
+  --color-teal-500: #0088C9;
+  --color-teal-600: #0070A8;
+  --color-teal-700: #005A88;
+  --color-teal-800: #07476B;
+  --color-teal-900: #0A3554;
+  --color-teal-950: #082840;
 
   /* Warm ivory / sand neutrals */
   --color-cream-50: #FDFBF7;
@@ -73,11 +73,11 @@
   --radius-full: 9999px;
 
   /* Soft, low, warm shadows — used sparingly */
-  --shadow-sm: 0 1px 2px rgba(27, 33, 53, 0.05);
-  --shadow-md: 0 6px 18px -6px rgba(27, 33, 53, 0.10);
-  --shadow-lg: 0 24px 48px -24px rgba(27, 33, 53, 0.22);
-  --shadow-card: 0 1px 2px rgba(27, 33, 53, 0.04), 0 8px 24px -12px rgba(27, 33, 53, 0.08);
-  --shadow-lift: 0 2px 4px rgba(27, 33, 53, 0.04), 0 22px 44px -20px rgba(27, 33, 53, 0.20);
+  --shadow-sm: 0 1px 2px rgba(23, 32, 54, 0.05);
+  --shadow-md: 0 6px 18px -6px rgba(23, 32, 54, 0.10);
+  --shadow-lg: 0 24px 48px -24px rgba(23, 32, 54, 0.22);
+  --shadow-card: 0 1px 2px rgba(23, 32, 54, 0.04), 0 8px 24px -12px rgba(23, 32, 54, 0.08);
+  --shadow-lift: 0 2px 4px rgba(23, 32, 54, 0.04), 0 22px 44px -20px rgba(23, 32, 54, 0.20);
 
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -123,7 +123,7 @@ p { text-wrap: pretty; }
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: rgba(27, 33, 53, 0.16); border-radius: 9999px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb { background: rgba(23, 32, 54, 0.16); border-radius: 9999px; border: 3px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 section { position: relative; }
@@ -137,7 +137,7 @@ section { position: relative; }
   background-size: 64px 64px;
 }
 .pattern-khatim-ink {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231B2135' stroke-width='1'%3E%3Crect x='21' y='21' width='22' height='22'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h10M54 32h10M32 0v10M32 54v10'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23172036' stroke-width='1'%3E%3Crect x='21' y='21' width='22' height='22'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h10M54 32h10M32 0v10M32 54v10'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 64px 64px;
 }
 
@@ -205,16 +205,87 @@ section { position: relative; }
   animation-delay: var(--d, 600ms);
 }
 .float-soft { animation: float-soft 6s ease-in-out infinite; }
+
+/* 3D float — drifts and gently turns in space (used by the hero chips) */
+@keyframes float-3d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  33% { transform: translate3d(0, -11px, 18px) rotateX(9deg) rotateY(-12deg); }
+  66% { transform: translate3d(0, -4px, -8px) rotateX(-7deg) rotateY(10deg); }
+}
+.float-3d { animation: float-3d 8s ease-in-out infinite; transform-style: preserve-3d; will-change: transform; }
+
+/* Touch screens have no pointer to drive the rig — let it sway on its own */
+@keyframes rig-sway {
+  0%, 100% { transform: rotateY(-7deg) rotateX(3deg); }
+  50% { transform: rotateY(7deg) rotateX(-3deg); }
+}
+@media (pointer: coarse) {
+  .depth-rig { animation: rig-sway 10s ease-in-out infinite; }
+}
 .pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
-/* Scroll reveal — used by <Reveal> */
+/* Scroll reveal — used by <Reveal>: content is flung in from the left and lands
+   with a small overshoot, turning out of a shallow 3D angle. */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transform: perspective(1200px) translate3d(calc(-1 * var(--fling, 140px)), 0, 0) rotateY(-18deg) scale(0.96);
+  transform-origin: 0% 50%;
+  transition:
+    opacity 0.7s ease-out,
+    transform 1.15s cubic-bezier(0.34, 1.4, 0.5, 1);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .reveal { --fling: 70px; }
+}
+
+/* ================= 3D interaction (driven by <Interactive3D>) ================= */
+
+/* Tilt — perspective rotation following the pointer */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.8s var(--ease-out-expo), translate 0.6s var(--ease-out-expo), box-shadow 0.6s ease, background-color 0.5s ease;
+  will-change: transform;
+}
+[data-tilt].is-tilting { transition-duration: 0.15s, 0.6s, 0.6s, 0.5s; }
+
+/* Glare — a soft highlight that tracks the pointer across the surface */
+.tilt-glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 0%), var(--glare, rgba(255, 255, 255, 0.28)), transparent 48%);
+  transition: opacity 0.5s ease;
+}
+.tilt-glare.is-tilting::after { opacity: 1; }
+.tilt-glare-soft { --glare: rgba(0, 152, 224, 0.08); }
+
+/* Spotlight — warm light following the cursor on dark surfaces */
+.spotlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(560px circle at var(--sx, -999px) var(--sy, -999px), rgba(248, 208, 80, 0.14), rgba(0, 152, 224, 0.06) 35%, transparent 62%);
+}
+
+/* Layered depth — a rig that turns with the pointer; layers float at different Z */
+.depth-stage { perspective: 1400px; }
+.depth-rig {
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--px, 0) * 10deg)) rotateX(calc(var(--py, 0) * -8deg));
+}
+.depth-layer {
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z, 0px)) translate3d(calc(var(--px, 0) * var(--shift, 0px)), calc(var(--py, 0) * var(--shift, 0px)), 0);
+}
+
+/* Magnetic buttons ease back when released */
+[data-magnetic] { transition: transform 0.5s var(--ease-out-expo), background-color 0.3s ease, box-shadow 0.3s ease, translate 0.3s ease; }
 
 /* Scroll progress bar */
 .scroll-progress {
@@ -241,6 +312,7 @@ section { position: relative; }
     transition-duration: 0.01ms !important;
   }
   .enter, .enter-fade, .reveal { opacity: 1 !important; transform: none !important; }
+  [data-tilt], .depth-rig, .depth-layer { transform: none !important; }
   .arch-reveal { opacity: 1 !important; transform: none !important; }
   .draw-line path { stroke-dashoffset: 0 !important; }
 }

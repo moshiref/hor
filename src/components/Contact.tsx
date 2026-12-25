@@ -19,8 +19,9 @@ export default function Contact() {
         <Reveal delay={120}>
           <div className="mx-auto mt-14 grid max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-inset ring-ink-100/80 md:grid-cols-[0.95fr_1.05fr] lg:mt-16">
             {/* Phone panel */}
-            <div className="relative overflow-hidden bg-teal-900 p-8 text-center text-white sm:p-10 md:text-right">
+            <div data-spotlight className="relative overflow-hidden bg-teal-900 p-8 text-center text-white sm:p-10 md:text-right">
               <div aria-hidden className="pattern-khatim absolute inset-0 opacity-[0.05]" />
+              <div aria-hidden className="spotlight-layer" />
               <div aria-hidden className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-teal-400/20 blur-3xl" />
               <div className="relative flex h-full flex-col items-center justify-center md:items-start">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-amber-300 ring-1 ring-inset ring-white/15">
@@ -40,6 +41,7 @@ export default function Contact() {
                 href={siteConfig.social.whatsappChannel ?? 'https://wa.me/966547893386'}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-magnetic
                 className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#1FAF55] px-8 text-base font-semibold text-white shadow-[0_14px_28px_-14px_rgba(31,175,85,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1A9A4A] focus-visible:outline-[#1FAF55]"
               >
                 <MessageCircle size={20} aria-hidden />

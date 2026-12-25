@@ -9,10 +9,12 @@ export default function WhyUs() {
   return (
     <section
       id="why-us"
+      data-spotlight
       className="relative scroll-mt-20 overflow-hidden bg-teal-900 py-24 text-white sm:py-32"
       aria-labelledby="whyus-heading"
     >
       <div aria-hidden className="pattern-khatim pointer-events-none absolute inset-0 opacity-[0.035]" />
+      <div aria-hidden className="spotlight-layer" />
       <div aria-hidden className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-teal-500/20 blur-[120px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-raspberry-500/15 blur-[120px]" />
 

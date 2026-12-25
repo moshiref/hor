@@ -15,6 +15,7 @@ import WhatsAppFloat from './components/WhatsAppFloat'
 import MobileCTA from './components/MobileCTA'
 import { ScrollProgress } from '@/components/effects/ScrollProgress'
 import { Interactive3D } from '@/components/effects/Interactive3D'
+import { StarField } from '@/components/effects/StarField'
 
 import { lazy, Suspense, useEffect, useState } from 'react'
 import AdminLayout from '@/admin/AdminLayout'
@@ -61,6 +62,7 @@ function PublicSite() {
   return (
     <div className="relative min-h-screen overflow-clip bg-cream-100">
       <Interactive3D />
+      <StarField />
       <ScrollProgress />
       <Navbar />
       <main className="relative z-10">{renderSections()}</main>

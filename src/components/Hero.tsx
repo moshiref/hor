@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { ArrowLeft, BookOpen, Heart, ShieldCheck, Sparkles, Star, UserRound } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { ButtonLink } from '@/components/ui/Button'
@@ -6,9 +6,6 @@ import { siteContentService } from '@/services/site.service'
 import { getSiteConfig } from '@/lib/siteStore'
 import { useImageUrl } from '@/hooks/useImageUrl'
 import { cn } from '@/lib/utils'
-
-// three.js lives in its own chunk, fetched after first paint
-const Hero3D = lazy(() => import('@/components/effects/Hero3D'))
 
 type Highlight = {
   icon: typeof Heart
@@ -26,10 +23,10 @@ const HIGHLIGHTS: Highlight[] = [
 
 // Where each promise floats around the arch: position, depth (px) and float rhythm.
 const ORBIT: { pos: string; z: number; shift: number; delay: number; dur: number }[] = [
-  { pos: '-right-3 top-[7%] sm:-right-14', z: 120, shift: 12, delay: 1150, dur: 7 },
-  { pos: '-left-3 top-[40%] sm:-left-20', z: 160, shift: 18, delay: 1300, dur: 8.5 },
-  { pos: '-right-3 top-[58%] sm:-right-16', z: 100, shift: 10, delay: 1450, dur: 7.8 },
-  { pos: '-left-2 bottom-[6%] sm:-left-12', z: 140, shift: 15, delay: 1600, dur: 9 },
+  { pos: '-right-2 top-[15%] sm:-right-14 sm:top-[7%]', z: 120, shift: 12, delay: 1150, dur: 7 },
+  { pos: '-left-2 bottom-[24%] sm:-left-20 sm:bottom-auto sm:top-[40%]', z: 160, shift: 18, delay: 1300, dur: 8.5 },
+  { pos: '-right-2 bottom-[17%] sm:-right-16 sm:bottom-auto sm:top-[58%]', z: 100, shift: 10, delay: 1450, dur: 7.8 },
+  { pos: '-left-2 bottom-[3%] sm:-left-12 sm:bottom-[6%]', z: 140, shift: 15, delay: 1600, dur: 9 },
 ]
 
 const toneClasses: Record<Highlight['tone'], string> = {
@@ -60,10 +57,6 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-ink-100 to-transparent" />
       </div>
 
-      {/* Real-time 3D layer — behind the content */}
-      <Suspense fallback={null}>
-        <Hero3D className="absolute inset-0 z-0" />
-      </Suspense>
 
       <Container className="relative z-10">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-20">
@@ -178,7 +171,7 @@ export default function Hero() {
               {/* Badge caption — furthest forward */}
               {content.badge && (
                 <div
-                  className="depth-layer absolute -left-2 top-[14%] sm:-left-10"
+                  className="depth-layer absolute -left-2 top-[3%] sm:-left-10 sm:top-[14%]"
                   style={{ '--z': '130px', '--shift': '14px' } as React.CSSProperties}
                 >
                   <div className="enter" style={{ '--d': '1050ms' } as React.CSSProperties}>

@@ -6,6 +6,11 @@ import { siteContentService } from '@/services/site.service'
 import { getSiteConfig } from '@/lib/siteStore'
 import { useImageUrl } from '@/hooks/useImageUrl'
 import { cn } from '@/lib/utils'
+import { heroContent as defaultHero } from '@/data/site-content'
+
+// The original stock photo, which may still be saved in the CMS from before the
+// current default. Anything else (an admin upload) is respected.
+const LEGACY_HERO_IMAGE = 'pexels-photo-8535593'
 
 type Highlight = {
   icon: typeof Heart
@@ -39,7 +44,10 @@ export default function Hero() {
   const content = siteContentService.getHero()
   const siteConfig = getSiteConfig()
   const logoUrl = useImageUrl(siteConfig.logoMark) ?? siteConfig.logoMark
-  const heroImage = useImageUrl(content.image?.src ?? null)
+  const storedSrc = content.image?.src
+  const isLegacy = !storedSrc || storedSrc.includes(LEGACY_HERO_IMAGE)
+  const heroImage = useImageUrl(isLegacy ? defaultHero.image.src : storedSrc)
+  const heroAlt = isLegacy ? defaultHero.image.alt : content.image.alt
   const [imageFailed, setImageFailed] = useState(false)
   const showPhoto = !!heroImage && !imageFailed
 
@@ -128,7 +136,7 @@ export default function Hero() {
                     <>
                       <img
                         src={heroImage}
-                        alt={content.image.alt}
+                        alt={heroAlt}
                         className="img-settle absolute inset-0 h-full w-full object-cover"
                         width={920}
                         height={1150}

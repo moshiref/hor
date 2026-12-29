@@ -65,7 +65,7 @@ function PublicSite() {
       <StarField />
       <ScrollProgress />
       <Navbar />
-      <main className="relative z-10">{renderSections()}</main>
+      <main className="relative">{renderSections()}</main>
       <Footer />
       <MobileCTA />
       <WhatsAppFloat />

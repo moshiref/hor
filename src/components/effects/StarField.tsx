@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 
 /**
  * StarField — a light, twinkling sky over the whole site.
- * Fixed, pointer-events: none, below the navbar. Small four-point sparkles and
+ * Fixed, pointer-events: none, below the navbar (z-40). Media tiles sit above it
+ * (z-[45], see Activities) so the stars never fall on videos. Small four-point sparkles and
  * pin-point dots in the logo colours (mostly gold), each on its own rhythm.
  * Positions are seeded so the layout is stable between renders.
  * Under prefers-reduced-motion the stars stay still and faint (see index.css).

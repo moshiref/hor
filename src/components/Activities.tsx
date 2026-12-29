@@ -87,7 +87,7 @@ function ActivityCard({
           disabled={!hasVideo}
           aria-label={hasVideo ? `تشغيل فيديو: ${item.title}` : item.title}
           className={cn(
-            'tilt-glare group relative block h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-800 text-right shadow-[0_24px_48px_-28px_rgba(27,33,53,0.45)] ring-1 ring-ink-900/5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-1 enabled:hover:shadow-[0_32px_60px_-28px_rgba(27,33,53,0.55)] disabled:cursor-default',
+            'tilt-glare group relative z-[45] block h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-800 text-right shadow-[0_24px_48px_-28px_rgba(27,33,53,0.45)] ring-1 ring-ink-900/5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-1 enabled:hover:shadow-[0_32px_60px_-28px_rgba(27,33,53,0.55)] disabled:cursor-default',
             featured ? 'aspect-[4/3] lg:aspect-auto lg:min-h-[520px]' : 'aspect-[4/3]',
           )}
         >
@@ -126,7 +126,7 @@ function ActivityCard({
           </span>
         </button>
       ) : (
-        <div className="group relative h-full overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-ink-100">
+        <div className="group relative z-[45] h-full overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-ink-100">
           <div className="flex aspect-[4/3] flex-col items-center justify-center border-b border-dashed border-ink-100 bg-cream-50 p-6 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-ink-400 shadow-sm">
               <ImageOff size={22} aria-hidden />

@@ -1,5 +1,6 @@
 import type { AboutContent, HeroContent, Program } from '@/types/content'
 import type { ActivityItem } from '@/types/cms'
+import heroTeacherImage from '@/assets/hero-teacher.jpg'
 
 /**
  * Editable page content — decoupled from presentation.
@@ -21,8 +22,8 @@ export const heroContent: HeroContent = {
   primaryCta: { label: 'سجّل طفلك', href: '#registration' },
   secondaryCta: { label: 'التقديم كعاملة رعاية طفولة', href: '#staff-registration' },
   image: {
-    src: 'https://images.pexels.com/photos/8535593/pexels-photo-8535593.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'معلّمة تشارك الأطفال قراءة كتاب في قاعة تعليمية دافئة',
+    src: heroTeacherImage,
+    alt: 'معلّمة محجّبة تشارك الأطفال نشاطاً داخل الفصل',
   },
   badge: {
     text: 'رعاية واهتمام بكل طفل',

@@ -253,6 +253,17 @@ section { position: relative; }
   .reveal { --fling: 70px; }
 }
 
+/* Alternate sections: every other one simply rises into place instead of being flung.
+   (Section 1 is the hero; 2 is flung, 3 rises, 4 is flung, …) */
+main > section:nth-of-type(odd) .reveal {
+  transform: translate3d(0, 36px, 0);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.9s ease-out,
+    transform 1s var(--ease-out-expo);
+}
+main > section:nth-of-type(odd) .reveal.is-visible { transform: none; }
+
 /* ================= 3D interaction (driven by <Interactive3D>) ================= */
 
 /* Tilt — perspective rotation following the pointer */

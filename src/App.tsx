@@ -1,27 +1,25 @@
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Programs from './components/Programs'
 import Activities from './components/Activities'
 import Schedule from './components/Schedule'
 import WhyUs from './components/WhyUs'
-import StudentRegistration from './components/StudentRegistration'
-import StaffRegistration from './components/StaffRegistration'
 import Location from './components/Location'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
-import WhatsAppFloat from './components/WhatsAppFloat'
 import MobileCTA from './components/MobileCTA'
-import { ScrollProgress } from '@/components/effects/ScrollProgress'
-import { Interactive3D } from '@/components/effects/Interactive3D'
-import { StarField } from '@/components/effects/StarField'
+import SiteShell from '@/components/layout/SiteShell'
+import { ScrollManager } from '@/components/layout/ScrollManager'
+import { useCmsHydration } from '@/hooks/useCmsHydration'
+import RegistrationPage from '@/pages/RegistrationPage'
+import StaffRegistrationPage from '@/pages/StaffRegistrationPage'
+import { ROUTES } from '@/lib/links'
 
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense } from 'react'
 import AdminLayout from '@/admin/AdminLayout'
 import ProtectedRoute from '@/admin/ProtectedRoute'
 import Login from '@/admin/pages/Login'
-import { getSections, hydrateCmsFromSupabase } from '@/lib/siteStore'
+import { getSections } from '@/lib/siteStore'
 
 const Dashboard = lazy(() => import('@/admin/pages/Dashboard'))
 const Students = lazy(() => import('@/admin/pages/Students'))
@@ -31,52 +29,48 @@ const Reports = lazy(() => import('@/admin/pages/Reports'))
 const Settings = lazy(() => import('@/admin/pages/Settings'))
 const MediaLibrary = lazy(() => import('@/admin/pages/MediaLibrary'))
 
+// Home page sections. The two registration forms now have their own pages
+// (/registration, /staff-registration), so they are no longer rendered here.
+const HOME_SECTIONS: Record<string, React.ReactNode> = {
+  hero: <Hero key="hero" />,
+  about: <About key="about" />,
+  programs: <Programs key="programs" />,
+  activities: <Activities key="activities" />,
+  schedule: <Schedule key="schedule" />,
+  whyUs: <WhyUs key="whyUs" />,
+  location: <Location key="location" />,
+  contact: <Contact key="contact" />,
+}
+
 function PublicSite() {
-  const [sections, setSections] = useState(() => getSections())
+  useCmsHydration()
+  const sections = getSections()
+    .filter((s) => s.isVisible)
+    .sort((a, b) => a.order - b.order)
+    .map((s) => HOME_SECTIONS[s.key])
+    .filter(Boolean)
 
-  useEffect(() => {
-    hydrateCmsFromSupabase().then(() => setSections(getSections()))
-  }, [])
+  return <SiteShell extra={<MobileCTA />}>{sections}</SiteShell>
+}
 
-  const orderMap: Record<string, React.ReactNode> = {
-    hero: <Hero key="hero" />,
-    about: <About key="about" />,
-    programs: <Programs key="programs" />,
-    activities: <Activities key="activities" />,
-    schedule: <Schedule key="schedule" />,
-    whyUs: <WhyUs key="whyUs" />,
-    registration: <StudentRegistration key="registration" />,
-    staffRegistration: <StaffRegistration key="staffRegistration" />,
-    location: <Location key="location" />,
-    contact: <Contact key="contact" />,
-  }
+function Registration() {
+  useCmsHydration()
+  return <RegistrationPage />
+}
 
-  const renderSections = () => {
-    return sections
-      .filter((s) => s.isVisible)
-      .sort((a, b) => a.order - b.order)
-      .map((s) => orderMap[s.key])
-      .filter(Boolean)
-  }
-
-  return (
-    <div className="relative min-h-screen overflow-clip bg-cream-100">
-      <Interactive3D />
-      <StarField />
-      <ScrollProgress />
-      <Navbar />
-      <main className="relative">{renderSections()}</main>
-      <Footer />
-      <MobileCTA />
-      <WhatsAppFloat />
-    </div>
-  )
+function StaffApplication() {
+  useCmsHydration()
+  return <StaffRegistrationPage />
 }
 
 export default function App() {
   return (
+    <>
+    <ScrollManager />
     <Routes>
       <Route path="/" element={<PublicSite />} />
+      <Route path={ROUTES.registration} element={<Registration />} />
+      <Route path={ROUTES.staffRegistration} element={<StaffApplication />} />
       <Route path="/admin/login" element={<Login />} />
       <Route
         path="/admin"
@@ -145,5 +139,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<PublicSite />} />
     </Routes>
+    </>
   )
 }

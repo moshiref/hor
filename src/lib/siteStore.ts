@@ -18,8 +18,8 @@ const defaultFooter: FooterContent = {
     { label: 'الرئيسية', href: '#hero', order: 1, isVisible: true },
     { label: 'من نحن', href: '#about', order: 2, isVisible: true },
     { label: 'البرامج', href: '#programs', order: 3, isVisible: true },
-    { label: 'تسجيل الطالب', href: '#registration', order: 4, isVisible: true },
-    { label: 'التقديم كعاملة', href: '#staff-registration', order: 5, isVisible: true },
+    { label: 'تسجيل الطالب', href: '/registration', order: 4, isVisible: true },
+    { label: 'التقديم كعاملة', href: '/staff-registration', order: 5, isVisible: true },
     { label: 'تواصل معنا', href: '#contact', order: 6, isVisible: true },
     { label: 'موقعنا', href: '#location', order: 7, isVisible: true },
   ],
@@ -58,7 +58,7 @@ const defaultSections: SectionMeta[] = [
 
 const defaultHeader = {
   ctaLabel: 'سجّل طفلك',
-  ctaHref: '#registration',
+  ctaHref: '/registration',
   isVisible: true,
 }
 

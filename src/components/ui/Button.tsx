@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { SiteLink } from '@/components/ui/SiteLink'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'light'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -70,20 +71,22 @@ export function Button({
 
 /**
  * Link styled as button — same visual system, semantic <a>.
+ * Routes through SiteLink, so page links and section links both work.
  */
 export function ButtonLink({
   variant = 'primary',
   size = 'md',
   className,
   children,
+  href = '#',
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
 }) {
   return (
-    <a className={cn(base, variants[variant], sizes[size], className)} {...props}>
+    <SiteLink href={href} className={cn(base, variants[variant], sizes[size], className)} {...props}>
       {children}
-    </a>
+    </SiteLink>
   )
 }

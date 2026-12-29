@@ -2,6 +2,7 @@ import { Container } from '@/components/ui/Container'
 import { getSiteConfig } from '@/lib/siteStore'
 import { siteContentService } from '@/services/site.service'
 import { useImageUrl } from '@/hooks/useImageUrl'
+import { SiteLink } from '@/components/ui/SiteLink'
 
 export default function Footer() {
   const siteConfig = getSiteConfig()
@@ -41,9 +42,9 @@ export default function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
               {visibleLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="link-underline text-[0.95rem] text-white/70 hover:text-white">
+                  <SiteLink href={link.href} className="link-underline text-[0.95rem] text-white/70 hover:text-white">
                     {link.label}
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>

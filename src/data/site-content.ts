@@ -19,8 +19,8 @@ export const heroContent: HeroContent = {
   title: 'التسجيل مفتوح الآن',
   description:
     'نرحّب بطفلك في بيئة آمنة ودافئة، يتعلّم فيها ويكبر بثقة، وسط رعاية واهتمام حقيقي من فريق متخصص في ضيافة الأطفال.',
-  primaryCta: { label: 'سجّل طفلك', href: '#registration' },
-  secondaryCta: { label: 'التقديم كعاملة رعاية طفولة', href: '#staff-registration' },
+  primaryCta: { label: 'سجّل طفلك', href: '/registration' },
+  secondaryCta: { label: 'التقديم كعاملة رعاية طفولة', href: '/staff-registration' },
   image: {
     src: heroTeacherImage,
     alt: 'معلّمة محجّبة تشارك الأطفال نشاطاً داخل الفصل',

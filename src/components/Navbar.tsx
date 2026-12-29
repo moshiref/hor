@@ -8,8 +8,11 @@ import { useImageUrl } from '@/hooks/useImageUrl'
 import { Container } from '@/components/ui/Container'
 import { LiveDot } from '@/components/ui/Motif'
 import { cn } from '@/lib/utils'
+import { SiteLink } from '@/components/ui/SiteLink'
+import { ROUTES, resolveHref } from '@/lib/links'
+import { useLocation } from 'react-router-dom'
 
-const STAFF_HREF = '#staff-registration'
+const STAFF_HREF = ROUTES.staffRegistration
 const STAFF_LABEL = 'التقديم كعاملة رعاية طفولة'
 
 /** Highlights the nav link whose section is currently in view. */
@@ -47,19 +50,18 @@ export default function Navbar() {
 
   useScrollLock(isOpen)
 
-  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    event.preventDefault()
-    setIsOpen(false)
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
+  const closeMenu = () => setIsOpen(false)
 
   const navigation = siteContentService.getNavigation()
   const header = siteContentService.getHeader()
   const visibleLinks = navigation.filter((l) => l.isVisible !== false).sort((a, b) => a.order - b.order)
-  const active = useActiveSection(visibleLinks.map((l) => l.href))
+  const { pathname } = useLocation()
+  const spied = useActiveSection(pathname === '/' ? visibleLinks.map((l) => l.href) : [])
+  // a link is current when its section is in view (home) or its page is open
+  const isCurrent = (href: string) => {
+    const to = resolveHref(href)
+    return to.startsWith('/') ? to === pathname : pathname === '/' && spied === href
+  }
 
   const solid = isScrolled || isOpen
 
@@ -74,9 +76,9 @@ export default function Navbar() {
     >
       <Container>
         <nav aria-label="التنقل الرئيسي" className="flex h-[4.5rem] items-center justify-between gap-4 lg:h-[5rem]">
-          <a
+          <SiteLink
             href="#hero"
-            onClick={(e) => handleNavClick(e, '#hero')}
+            onClick={closeMenu}
             className="group flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-offset-4"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-ink-100 transition-transform duration-500 group-hover:scale-105 sm:h-12 sm:w-12">
@@ -86,17 +88,17 @@ export default function Navbar() {
               {siteConfig.shortName}
               <span className="block text-[0.7rem] font-normal text-ink-400">{siteConfig.tagline}</span>
             </span>
-          </a>
+          </SiteLink>
 
           {/* Desktop links */}
           <ul className="hidden items-center gap-1 lg:flex">
             {visibleLinks.map((link) => {
-              const isActive = active === link.href
+              const isActive = isCurrent(link.href)
               return (
                 <li key={link.href}>
-                  <a
+                  <SiteLink
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    onClick={closeMenu}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
                       'relative block rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors duration-200',
@@ -111,7 +113,7 @@ export default function Navbar() {
                         isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                       )}
                     />
-                  </a>
+                  </SiteLink>
                 </li>
               )
             })}
@@ -120,23 +122,23 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 md:flex">
               {header.isVisible && (
-                <a
+                <SiteLink
                   href={header.ctaHref}
-                  onClick={(e) => handleNavClick(e, header.ctaHref)}
+                  onClick={closeMenu}
                   className="hidden h-10 shrink-0 items-center rounded-full px-5 text-sm font-semibold text-ink-700 ring-1 ring-inset ring-ink-200 transition-all duration-300 hover:bg-white hover:ring-ink-300 xl:inline-flex"
                 >
                   {header.ctaLabel}
-                </a>
+                </SiteLink>
               )}
 
-              <a
+              <SiteLink
                 href={STAFF_HREF}
-                onClick={(e) => handleNavClick(e, STAFF_HREF)}
+                onClick={closeMenu}
                 className="inline-flex h-10 shrink-0 items-center gap-2.5 rounded-full bg-ink-800 px-5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-raspberry-500 hover:shadow-[0_12px_24px_-12px_rgba(200,21,110,0.6)]"
               >
                 <LiveDot />
                 {STAFF_LABEL}
-              </a>
+              </SiteLink>
             </div>
 
             {/* Menu toggle — shown until the full link bar fits */}
@@ -174,36 +176,36 @@ export default function Navbar() {
                   )}
                   style={{ transitionDelay: isOpen ? `${80 + i * 40}ms` : '0ms' }}
                 >
-                  <a
+                  <SiteLink
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    aria-current={active === link.href ? 'location' : undefined}
+                    onClick={closeMenu}
+                    aria-current={isCurrent(link.href) ? 'location' : undefined}
                     className="flex items-center justify-between py-4 font-display text-lg font-medium text-ink-800 transition-colors hover:text-raspberry-600"
                   >
                     {link.label}
-                    <span aria-hidden className={cn('h-1.5 w-1.5 rounded-full', active === link.href ? 'bg-raspberry-500' : 'bg-transparent')} />
-                  </a>
+                    <span aria-hidden className={cn('h-1.5 w-1.5 rounded-full', isCurrent(link.href) ? 'bg-raspberry-500' : 'bg-transparent')} />
+                  </SiteLink>
                 </li>
               ))}
               <li className="pt-5">
-                <a
+                <SiteLink
                   href={STAFF_HREF}
-                  onClick={(e) => handleNavClick(e, STAFF_HREF)}
+                  onClick={closeMenu}
                   className="flex h-13 items-center justify-center gap-2.5 rounded-full bg-raspberry-500 px-5 py-3.5 text-center text-[0.95rem] font-semibold text-white"
                 >
                   <LiveDot />
                   {STAFF_LABEL} — مفتوح الآن
-                </a>
+                </SiteLink>
               </li>
               {header.isVisible && (
                 <li className="pb-5 pt-2.5">
-                  <a
+                  <SiteLink
                     href={header.ctaHref}
-                    onClick={(e) => handleNavClick(e, header.ctaHref)}
+                    onClick={closeMenu}
                     className="block rounded-full bg-white px-5 py-3.5 text-center text-[0.95rem] font-semibold text-ink-800 ring-1 ring-inset ring-ink-200 transition-colors hover:bg-cream-50"
                   >
                     {header.ctaLabel}
-                  </a>
+                  </SiteLink>
                 </li>
               )}
             </ul>
